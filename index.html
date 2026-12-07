@@ -202,6 +202,36 @@
       opacity: 1;
     }
 
+    /* Dải ngày giờ dưới tên Cô Dâu & Chú Rể - chữ sắc nét, đồng đều số và dấu tiếng Việt */
+    .hero-date-banner {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 10px 26px;
+      border-top: 1px solid rgba(75, 91, 53, 0.24);
+      border-bottom: 1px solid rgba(75, 91, 53, 0.24);
+    }
+
+    .hero-date-banner,
+    .hero-date-banner span {
+      font-family: 'Montserrat', sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 600 !important;
+      letter-spacing: 2.2px !important;
+      text-transform: uppercase !important;
+      font-variant-numeric: tabular-nums;
+      color: var(--olive-dark) !important;
+      line-height: 1.4;
+    }
+
+    .hero-date-banner .date-sep {
+      width: 1px;
+      height: 14px;
+      background: rgba(75, 91, 53, 0.35);
+      display: inline-block;
+    }
+
     /* 1. Ánh kim lướt chéo & nhịp thở dịu cho khung ảnh vòm chính */
     body.invitation-revealed .hero-arch-frame {
       animation: archBreath 7.5s ease-in-out infinite;
@@ -1160,11 +1190,15 @@
       .hero-date-banner {
         flex-wrap: wrap;
         justify-content: center;
-        gap: 4px 10px !important;
-        font-size: 12px !important;
-        letter-spacing: 1.2px !important;
-        padding: 8px 14px !important;
+        gap: 6px 11px !important;
+        padding: 8px 16px !important;
         max-width: 94%;
+      }
+
+      .hero-date-banner,
+      .hero-date-banner span {
+        font-size: 10.5px !important;
+        letter-spacing: 1.5px !important;
       }
 
       .hero-arch-frame {
@@ -1436,7 +1470,7 @@
       <div class="envelope-body">
         <div class="envelope-inner-card">
           <span>Save The Date</span>
-          <strong data-field="weddingDateDisplay">28 . 12 . 2026</strong>
+          <strong data-field="weddingDateDisplay">28.12.2026</strong>
           <span data-field="lunarDate">Tức ngày 20 tháng 11 năm Bính Ngọ</span>
         </div>
 
@@ -1515,8 +1549,8 @@
       </h1>
       <div class="hero-date-banner hero-stagger hero-stagger-3">
         <span data-field="weddingDayOfWeek">THỨ HAI • 10:00 SÁNG</span>
-        <span>|</span>
-        <span data-field="weddingDateDisplay">28 . 12 . 2026</span>
+        <span class="date-sep" aria-hidden="true"></span>
+        <span data-field="weddingDateDisplay">28.12.2026</span>
       </div>
 
       <div class="hero-arch-frame hero-stagger hero-stagger-4">
@@ -1955,7 +1989,7 @@
         brideName: 'Huyền Trang',
         weddingDateISO: '2026-12-28T10:00:00',
         weddingDayOfWeek: 'THỨ HAI • 10:00 SÁNG',
-        weddingDateDisplay: '28 . 12 . 2026',
+        weddingDateDisplay: '28.12.2026',
         lunarDate: 'Tức ngày 20 tháng 11 năm Bính Ngọ',
         groomFather: 'Ông Nguyễn Văn Dưỡng',
         groomMother: 'Bà Nguyễn Thị Vân',
