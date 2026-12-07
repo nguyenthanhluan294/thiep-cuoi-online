@@ -1,20 +1,24 @@
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Thiệp Cưới Online - Thành Luân &amp; Huyền Trang</title>
 
   <!-- THẺ XEM TRƯỚC KHI CHIA SẺ LINK (OPEN GRAPH & TWITTER CARD) -->
-  <meta name="description" content="Trân trọng kính mời tới dự lễ thành hôn của Thành Luân & Huyền Trang • Thứ Hai, 28.12.2026 tại Phú Thọ." />
+  <meta name="description"
+    content="Trân trọng kính mời tới dự lễ thành hôn của Thành Luân & Huyền Trang • Thứ Hai, 28.12.2026 tại Phú Thọ." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="vi_VN" />
   <meta property="og:site_name" content="Thiệp Cưới Thành Luân & Huyền Trang" />
   <meta property="og:url" content="https://nguyenthanhluan294.github.io/thiep-cuoi-online/" />
   <meta property="og:title" content="Thiệp Cưới Thành Luân & Huyền Trang • 28.12.2026" />
-  <meta property="og:description" content="Trân trọng kính mời bạn tới chung vui ngày cưới của Thành Luân & Huyền Trang (Tức ngày 20 tháng 11 năm Bính Ngọ)." />
+  <meta property="og:description"
+    content="Trân trọng kính mời bạn tới chung vui ngày cưới của Thành Luân & Huyền Trang (Tức ngày 20 tháng 11 năm Bính Ngọ)." />
   <meta property="og:image" content="https://nguyenthanhluan294.github.io/thiep-cuoi-online/images/album-5.jpg" />
-  <meta property="og:image:secure_url" content="https://nguyenthanhluan294.github.io/thiep-cuoi-online/images/album-5.jpg" />
+  <meta property="og:image:secure_url"
+    content="https://nguyenthanhluan294.github.io/thiep-cuoi-online/images/album-5.jpg" />
   <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="1500" />
@@ -22,12 +26,15 @@
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Thiệp Cưới Thành Luân & Huyền Trang • 28.12.2026" />
-  <meta name="twitter:description" content="Trân trọng kính mời bạn tới chung vui ngày cưới của Thành Luân & Huyền Trang (28.12.2026)." />
+  <meta name="twitter:description"
+    content="Trân trọng kính mời bạn tới chung vui ngày cưới của Thành Luân & Huyền Trang (28.12.2026)." />
   <meta name="twitter:image" content="https://nguyenthanhluan294.github.io/thiep-cuoi-online/images/hero.jpg" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
   <link rel="preload" as="image" href="images/hero.jpg" />
   <link rel="stylesheet" href="css/style.css" />
 
@@ -35,7 +42,8 @@
     /* =====================================================================
 0. CHỐNG TRÀN NGANG & TỐI ƯU HIỂN THỊ MOBILE TOÀN TRANG
        ===================================================================== */
-    html, body {
+    html,
+    body {
       max-width: 100%;
       overflow-x: hidden;
     }
@@ -180,7 +188,9 @@
     }
 
     @keyframes imgSkeletonShimmer {
-      to { background-position-x: -200%; }
+      to {
+        background-position-x: -200%;
+      }
     }
 
     .hero-arch-inner img,
@@ -200,9 +210,12 @@
     }
 
     @keyframes archBreath {
-      0%, 100% {
+
+      0%,
+      100% {
         box-shadow: 0 18px 45px rgba(54, 67, 36, 0.08), 0 0 0 0 rgba(197, 160, 89, 0);
       }
+
       50% {
         box-shadow: 0 24px 55px rgba(54, 67, 36, 0.14), 0 0 24px 2px rgba(197, 160, 89, 0.18);
       }
@@ -216,13 +229,11 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(
-        115deg,
-        transparent 30%,
-        rgba(255, 250, 235, 0.32) 48%,
-        rgba(230, 207, 160, 0.22) 52%,
-        transparent 70%
-      );
+      background: linear-gradient(115deg,
+          transparent 30%,
+          rgba(255, 250, 235, 0.32) 48%,
+          rgba(230, 207, 160, 0.22) 52%,
+          transparent 70%);
       transform: translateX(-130%);
       animation: archGoldenSheen 8.5s var(--ease-silky) infinite 2.2s;
       pointer-events: none;
@@ -230,8 +241,14 @@
     }
 
     @keyframes archGoldenSheen {
-      0% { transform: translateX(-130%); }
-      45%, 100% { transform: translateX(130%); }
+      0% {
+        transform: translateX(-130%);
+      }
+
+      45%,
+      100% {
+        transform: translateX(130%);
+      }
     }
 
     /* 2. Mốc Timeline tự bừng sáng khi đường chỉ vàng chạy qua */
@@ -422,9 +439,20 @@
       pointer-events: none;
     }
 
-    .rsvp-choice-tile .choice-emoji { font-size: 20px; }
-    .rsvp-choice-tile .choice-title { font-size: 13px; font-weight: 700; color: var(--olive-dark); }
-    .rsvp-choice-tile .choice-sub { font-size: 11px; color: var(--text-muted); }
+    .rsvp-choice-tile .choice-emoji {
+      font-size: 20px;
+    }
+
+    .rsvp-choice-tile .choice-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--olive-dark);
+    }
+
+    .rsvp-choice-tile .choice-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
 
     .rsvp-choice-tile.is-selected {
       border-color: var(--gold-foil);
@@ -583,8 +611,15 @@
     }
 
     @keyframes giftPanelReveal {
-      0% { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.98); }
-      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+      0% {
+        opacity: 0;
+        transform: translate3d(0, -12px, 0) scale(0.98);
+      }
+
+      100% {
+        opacity: 1;
+        transform: translate3d(0, 0, 0) scale(1);
+      }
     }
 
     .gift-drawer-topbar {
@@ -616,7 +651,9 @@
       transition: background-color 0.3s ease;
     }
 
-    .gift-close-btn:hover { background: rgba(232, 206, 150, 0.25); }
+    .gift-close-btn:hover {
+      background: rgba(232, 206, 150, 0.25);
+    }
 
     .gift-dual-qr-grid {
       display: grid;
@@ -763,7 +800,10 @@
       overflow-y: auto;
     }
 
-    .pinboard-frame::-webkit-scrollbar { width: 6px; }
+    .pinboard-frame::-webkit-scrollbar {
+      width: 6px;
+    }
+
     .pinboard-frame::-webkit-scrollbar-thumb {
       background: rgba(75, 91, 53, 0.32);
       border-radius: 999px;
@@ -815,10 +855,29 @@
       overflow-wrap: break-word;
     }
 
-    .pinboard-grid .wish-item:nth-child(4n + 1) { background: #FFFDF6; --note-tilt: -2.1deg; --note-shift: 0px; }
-    .pinboard-grid .wish-item:nth-child(4n + 2) { background: #F7FAF1; --note-tilt: 2.3deg;  --note-shift: 10px; }
-    .pinboard-grid .wish-item:nth-child(4n + 3) { background: #FDF8EC; --note-tilt: 1.7deg;  --note-shift: -4px; }
-    .pinboard-grid .wish-item:nth-child(4n + 4) { background: #F9FBF3; --note-tilt: -2.4deg; --note-shift: 8px; }
+    .pinboard-grid .wish-item:nth-child(4n + 1) {
+      background: #FFFDF6;
+      --note-tilt: -2.1deg;
+      --note-shift: 0px;
+    }
+
+    .pinboard-grid .wish-item:nth-child(4n + 2) {
+      background: #F7FAF1;
+      --note-tilt: 2.3deg;
+      --note-shift: 10px;
+    }
+
+    .pinboard-grid .wish-item:nth-child(4n + 3) {
+      background: #FDF8EC;
+      --note-tilt: 1.7deg;
+      --note-shift: -4px;
+    }
+
+    .pinboard-grid .wish-item:nth-child(4n + 4) {
+      background: #F9FBF3;
+      --note-tilt: -2.4deg;
+      --note-shift: 8px;
+    }
 
     .pinboard-grid .wish-item:hover {
       transform: rotate(0deg) translateY(0px) translate3d(0, -4px, 0) scale(1.02);
@@ -879,9 +938,20 @@
     }
 
     @keyframes pinDropBounce {
-      0% { opacity: 0; transform: scale(1.16) rotate(4deg) translate3d(0, -14px, 0); }
-      70% { opacity: 1; transform: scale(0.98) rotate(-1deg) translate3d(0, 2px, 0); }
-      100% { opacity: 1; transform: rotate(var(--note-tilt, -1.4deg)) translateY(var(--note-shift, 0px)); }
+      0% {
+        opacity: 0;
+        transform: scale(1.16) rotate(4deg) translate3d(0, -14px, 0);
+      }
+
+      70% {
+        opacity: 1;
+        transform: scale(0.98) rotate(-1deg) translate3d(0, 2px, 0);
+      }
+
+      100% {
+        opacity: 1;
+        transform: rotate(var(--note-tilt, -1.4deg)) translateY(var(--note-shift, 0px));
+      }
     }
 
     /* 9. Lightbox có nút đóng, chuyển ảnh trái/phải & caption */
@@ -917,15 +987,44 @@
       transition: background-color 0.35s ease, transform 0.35s var(--ease-silky);
     }
 
-    .lightbox-close { top: 22px; right: 24px; width: 42px; height: 42px; border-radius: 50%; font-size: 22px; }
-    .lightbox-nav { top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; font-size: 22px; }
-    .lightbox-prev { left: 20px; }
-    .lightbox-next { right: 20px; }
+    .lightbox-close {
+      top: 22px;
+      right: 24px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 22px;
+    }
+
+    .lightbox-nav {
+      top: 50%;
+      transform: translateY(-50%);
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      font-size: 22px;
+    }
+
+    .lightbox-prev {
+      left: 20px;
+    }
+
+    .lightbox-next {
+      right: 20px;
+    }
 
     .lightbox-close:hover,
-    .lightbox-nav:hover { background: var(--olive-main); }
-    .lightbox-close:hover { transform: rotate(90deg); }
-    .lightbox-nav:hover { transform: translateY(-50%) scale(1.06); }
+    .lightbox-nav:hover {
+      background: var(--olive-main);
+    }
+
+    .lightbox-close:hover {
+      transform: rotate(90deg);
+    }
+
+    .lightbox-nav:hover {
+      transform: translateY(-50%) scale(1.06);
+    }
 
     /* =====================================================================
 10. TỐI ƯU RIÊNG CHO MOBILE (CHỐNG ĐẨY CHỮ & VỠ BỐ CỤC)
@@ -969,7 +1068,7 @@
         font-size: 12px;
       }
 
-      .wedding-wrapper > section {
+      .wedding-wrapper>section {
         padding: 46px 14px !important;
       }
 
@@ -1106,7 +1205,7 @@
       }
 
       .guestbook-pinboard-layout,
-      .guestbook-pinboard-layout > *,
+      .guestbook-pinboard-layout>*,
       .pinboard-frame,
       .wishes-list.pinboard-grid {
         width: 100%;
@@ -1131,9 +1230,24 @@
         white-space: nowrap;
       }
 
-      .lightbox-prev { left: 10px; width: 38px; height: 38px; }
-      .lightbox-next { right: 10px; width: 38px; height: 38px; }
-      .lightbox-close { top: 14px; right: 14px; width: 38px; height: 38px; }
+      .lightbox-prev {
+        left: 10px;
+        width: 38px;
+        height: 38px;
+      }
+
+      .lightbox-next {
+        right: 10px;
+        width: 38px;
+        height: 38px;
+      }
+
+      .lightbox-close {
+        top: 14px;
+        right: 14px;
+        width: 38px;
+        height: 38px;
+      }
     }
 
     @media (max-width: 540px) {
@@ -1142,20 +1256,24 @@
         gap: 14px;
         padding: 4px 6px;
       }
+
       .pinboard-frame {
         border-width: 4px;
         border-radius: 16px;
         padding: 16px 10px;
         max-height: 440px;
       }
+
       .pinboard-grid .wish-item:nth-child(odd) {
         --note-tilt: -1.1deg;
         --note-shift: 0px;
       }
+
       .pinboard-grid .wish-item:nth-child(even) {
         --note-tilt: 1.1deg;
         --note-shift: 0px;
       }
+
       .pinboard-header-tag {
         width: 100%;
         font-size: 10px;
@@ -1166,19 +1284,25 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
+
+      *,
+      *::before,
+      *::after {
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
         scroll-behavior: auto !important;
       }
-      [data-reveal], .hero-stagger {
+
+      [data-reveal],
+      .hero-stagger {
         opacity: 1 !important;
         transform: none !important;
       }
     }
   </style>
 </head>
+
 <body class="envelope-locked">
 
   <!-- THANH CHỈ BÁO HÀNH TRÌNH ĐỌC THIỆP -->
@@ -1200,37 +1324,39 @@
 
     <!-- Họa tiết nhành lá olive & hoa mảnh góc trên trái -->
     <svg class="env-botanical-left" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M10,205 Q68,135 138,76 T222,18" fill="none" stroke="#5A6D41" stroke-width="2.2" stroke-linecap="round"/>
-      <ellipse cx="42" cy="176" rx="26" ry="9" transform="rotate(-34 42 176)" fill="#5A6D41"/>
-      <ellipse cx="68" cy="144" rx="22" ry="8" transform="rotate(-52 68 144)" fill="#788C5C"/>
-      <ellipse cx="96" cy="116" rx="23" ry="8" transform="rotate(-24 96 116)" fill="#5A6D41"/>
-      <ellipse cx="126" cy="88" rx="20" ry="7.5" transform="rotate(-48 126 88)" fill="#8DA16E"/>
-      <ellipse cx="160" cy="60" rx="21" ry="7.5" transform="rotate(-20 160 60)" fill="#687A4E"/>
+      <path d="M10,205 Q68,135 138,76 T222,18" fill="none" stroke="#5A6D41" stroke-width="2.2" stroke-linecap="round" />
+      <ellipse cx="42" cy="176" rx="26" ry="9" transform="rotate(-34 42 176)" fill="#5A6D41" />
+      <ellipse cx="68" cy="144" rx="22" ry="8" transform="rotate(-52 68 144)" fill="#788C5C" />
+      <ellipse cx="96" cy="116" rx="23" ry="8" transform="rotate(-24 96 116)" fill="#5A6D41" />
+      <ellipse cx="126" cy="88" rx="20" ry="7.5" transform="rotate(-48 126 88)" fill="#8DA16E" />
+      <ellipse cx="160" cy="60" rx="21" ry="7.5" transform="rotate(-20 160 60)" fill="#687A4E" />
       <g transform="translate(184,36)">
-        <circle cx="0" cy="-11" r="6.5" fill="#C5A059" opacity="0.7"/>
-        <circle cx="10.5" cy="-3.5" r="6.5" fill="#C5A059" opacity="0.7"/>
-        <circle cx="6.5" cy="9" r="6.5" fill="#C5A059" opacity="0.7"/>
-        <circle cx="-6.5" cy="9" r="6.5" fill="#C5A059" opacity="0.7"/>
-        <circle cx="-10.5" cy="-3.5" r="6.5" fill="#C5A059" opacity="0.7"/>
-        <circle cx="0" cy="0" r="3.5" fill="#7A8E5E"/>
+        <circle cx="0" cy="-11" r="6.5" fill="#C5A059" opacity="0.7" />
+        <circle cx="10.5" cy="-3.5" r="6.5" fill="#C5A059" opacity="0.7" />
+        <circle cx="6.5" cy="9" r="6.5" fill="#C5A059" opacity="0.7" />
+        <circle cx="-6.5" cy="9" r="6.5" fill="#C5A059" opacity="0.7" />
+        <circle cx="-10.5" cy="-3.5" r="6.5" fill="#C5A059" opacity="0.7" />
+        <circle cx="0" cy="0" r="3.5" fill="#7A8E5E" />
       </g>
     </svg>
 
     <!-- Họa tiết nhành lá đối xứng góc dưới phải -->
     <svg class="env-botanical-right" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M10,205 Q68,135 138,76 T222,18" fill="none" stroke="#5A6D41" stroke-width="2.2" stroke-linecap="round"/>
-      <ellipse cx="42" cy="176" rx="26" ry="9" transform="rotate(-34 42 176)" fill="#5A6D41"/>
-      <ellipse cx="68" cy="144" rx="22" ry="8" transform="rotate(-52 68 144)" fill="#788C5C"/>
-      <ellipse cx="96" cy="116" rx="23" ry="8" transform="rotate(-24 96 116)" fill="#5A6D41"/>
-      <ellipse cx="126" cy="88" rx="20" ry="7.5" transform="rotate(-48 126 88)" fill="#8DA16E"/>
-      <ellipse cx="160" cy="60" rx="21" ry="7.5" transform="rotate(-20 160 60)" fill="#687A4E"/>
-      <circle cx="196" cy="28" r="5" fill="#C5A059" opacity="0.75"/>
-      <circle cx="212" cy="18" r="3.5" fill="#7A8E5E" opacity="0.75"/>
+      <path d="M10,205 Q68,135 138,76 T222,18" fill="none" stroke="#5A6D41" stroke-width="2.2" stroke-linecap="round" />
+      <ellipse cx="42" cy="176" rx="26" ry="9" transform="rotate(-34 42 176)" fill="#5A6D41" />
+      <ellipse cx="68" cy="144" rx="22" ry="8" transform="rotate(-52 68 144)" fill="#788C5C" />
+      <ellipse cx="96" cy="116" rx="23" ry="8" transform="rotate(-24 96 116)" fill="#5A6D41" />
+      <ellipse cx="126" cy="88" rx="20" ry="7.5" transform="rotate(-48 126 88)" fill="#8DA16E" />
+      <ellipse cx="160" cy="60" rx="21" ry="7.5" transform="rotate(-20 160 60)" fill="#687A4E" />
+      <circle cx="196" cy="28" r="5" fill="#C5A059" opacity="0.75" />
+      <circle cx="212" cy="18" r="3.5" fill="#7A8E5E" opacity="0.75" />
     </svg>
 
     <div class="envelope-header-note">
       <div class="sub-label">Trân Trọng Kính Mời</div>
-      <div id="guest-name-badge" style="display:none; font-family:'Cormorant Garamond',serif; font-size:clamp(26px,5.2vw,36px); font-weight:700; color:#4B5B35; margin:4px 0 2px; letter-spacing:0.4px;"></div>
+      <div id="guest-name-badge"
+        style="display:none; font-family:'Cormorant Garamond',serif; font-size:clamp(26px,5.2vw,36px); font-weight:700; color:#4B5B35; margin:4px 0 2px; letter-spacing:0.4px;">
+      </div>
       <div id="guest-invite-decor" style="display:none;">
         <div class="guest-invite-rule"></div>
         <div class="guest-invite-sub">Tới dự lễ thành hôn chung vui cùng gia đình</div>
@@ -1258,7 +1384,8 @@
         <div class="twine-cord-vertical"></div>
 
         <!-- CON DẤU SÁP CÀNH LÁ XANH RÊU -->
-        <button id="wax-seal-trigger" class="wax-seal-trigger" type="button" aria-label="Chạm vào con dấu sáp để mở thiệp" title="Chạm vào con dấu sáp để mở thiệp">
+        <button id="wax-seal-trigger" class="wax-seal-trigger" type="button"
+          aria-label="Chạm vào con dấu sáp để mở thiệp" title="Chạm vào con dấu sáp để mở thiệp">
           <img class="wax-seal-img" src="images/wax-seal.svg" alt="Con dấu sáp cành lá xanh rêu" />
         </button>
       </div>
@@ -1288,27 +1415,28 @@
 
     <!-- Hoa Lan Hồ Điệp Trắng trang trí góc trên trái -->
     <svg class="orchid-corner orchid-top-left" viewBox="0 0 260 240" xmlns="http://www.w3.org/2000/svg">
-      <path d="M-10,190 Q60,130 135,85 T230,25" fill="none" stroke="#5C6F42" stroke-width="3.2" stroke-linecap="round"/>
-      <ellipse cx="38" cy="188" rx="34" ry="13" transform="rotate(-25 38 188)" fill="#4B5B35"/>
-      <ellipse cx="75" cy="162" rx="28" ry="11" transform="rotate(-38 75 162)" fill="#687A4E"/>
-      <circle cx="215" cy="34" r="9" fill="#8DA16E"/>
-      <circle cx="192" cy="52" r="12" fill="#A5B887"/>
+      <path d="M-10,190 Q60,130 135,85 T230,25" fill="none" stroke="#5C6F42" stroke-width="3.2"
+        stroke-linecap="round" />
+      <ellipse cx="38" cy="188" rx="34" ry="13" transform="rotate(-25 38 188)" fill="#4B5B35" />
+      <ellipse cx="75" cy="162" rx="28" ry="11" transform="rotate(-38 75 162)" fill="#687A4E" />
+      <circle cx="215" cy="34" r="9" fill="#8DA16E" />
+      <circle cx="192" cy="52" r="12" fill="#A5B887" />
       <g transform="translate(128,88)">
-        <ellipse cx="0" cy="-24" rx="16" ry="22" fill="#FFFFFF" stroke="#DCE3D0"/>
-        <ellipse cx="-24" cy="0" rx="23" ry="16" fill="#FFFFFF" stroke="#DCE3D0"/>
-        <ellipse cx="24" cy="0" rx="23" ry="16" fill="#FFFFFF" stroke="#DCE3D0"/>
-        <ellipse cx="-14" cy="22" rx="15" ry="20" transform="rotate(20 -14 22)" fill="#F9FAF5" stroke="#DCE3D0"/>
-        <ellipse cx="14" cy="22" rx="15" ry="20" transform="rotate(-20 14 22)" fill="#F9FAF5" stroke="#DCE3D0"/>
-        <circle cx="0" cy="3" r="7" fill="#D4AF63"/>
+        <ellipse cx="0" cy="-24" rx="16" ry="22" fill="#FFFFFF" stroke="#DCE3D0" />
+        <ellipse cx="-24" cy="0" rx="23" ry="16" fill="#FFFFFF" stroke="#DCE3D0" />
+        <ellipse cx="24" cy="0" rx="23" ry="16" fill="#FFFFFF" stroke="#DCE3D0" />
+        <ellipse cx="-14" cy="22" rx="15" ry="20" transform="rotate(20 -14 22)" fill="#F9FAF5" stroke="#DCE3D0" />
+        <ellipse cx="14" cy="22" rx="15" ry="20" transform="rotate(-20 14 22)" fill="#F9FAF5" stroke="#DCE3D0" />
+        <circle cx="0" cy="3" r="7" fill="#D4AF63" />
       </g>
     </svg>
 
     <!-- Nhành lá Olive góc phải -->
     <svg class="orchid-corner orchid-top-right" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg">
-      <path d="M230,20 Q150,70 90,145" fill="none" stroke="#687A4E" stroke-width="2.5" stroke-linecap="round"/>
-      <ellipse cx="175" cy="55" rx="22" ry="8" transform="rotate(-30 175 55)" fill="#7A8E5E" opacity="0.8"/>
-      <ellipse cx="145" cy="92" rx="24" ry="9" transform="rotate(20 145 92)" fill="#566B5A" opacity="0.85"/>
-      <ellipse cx="118" cy="115" rx="20" ry="7" transform="rotate(-40 118 115)" fill="#8DA16E" opacity="0.8"/>
+      <path d="M230,20 Q150,70 90,145" fill="none" stroke="#687A4E" stroke-width="2.5" stroke-linecap="round" />
+      <ellipse cx="175" cy="55" rx="22" ry="8" transform="rotate(-30 175 55)" fill="#7A8E5E" opacity="0.8" />
+      <ellipse cx="145" cy="92" rx="24" ry="9" transform="rotate(20 145 92)" fill="#566B5A" opacity="0.85" />
+      <ellipse cx="118" cy="115" rx="20" ry="7" transform="rotate(-40 118 115)" fill="#8DA16E" opacity="0.8" />
     </svg>
 
     <!-- HERO SECTION -->
@@ -1331,7 +1459,8 @@
         </div>
       </div>
 
-      <p class="hero-stagger hero-stagger-5" style="margin-top: 22px; font-style: italic; color: var(--text-muted); font-size: 14px;" data-field="lunarDate">
+      <p class="hero-stagger hero-stagger-5"
+        style="margin-top: 22px; font-style: italic; color: var(--text-muted); font-size: 14px;" data-field="lunarDate">
         Tức ngày 20 tháng 11 năm Bính Ngọ
       </p>
 
@@ -1395,7 +1524,8 @@
             <span class="schedule-dot"></span>
             <span class="story-date" data-field="sched1Time">08:30 Sáng</span>
             <h3 data-field="sched1Title">Đón Dâu</h3>
-            <p data-field="sched1Desc">Đoàn nhà trai khởi hành đi đón dâu trong không khí rộn ràng, ấm áp lời chúc phúc.</p>
+            <p data-field="sched1Desc">Đoàn nhà trai khởi hành đi đón dâu trong không khí rộn ràng, ấm áp lời chúc phúc.
+            </p>
           </article>
 
           <article class="schedule-card schedule-right" data-reveal="fade-right">
@@ -1409,14 +1539,16 @@
             <span class="schedule-dot"></span>
             <span class="story-date" data-field="sched3Time">10:00 Sáng</span>
             <h3 data-field="sched3Title">Về Nhà Trai • Thắp Hương &amp; Cắt Bánh</h3>
-            <p data-field="sched3Desc">Đoàn về tới nhà trai, làm lễ thắp hương gia tiên và cắt bánh chúc mừng hạnh phúc đôi uyên ương.</p>
+            <p data-field="sched3Desc">Đoàn về tới nhà trai, làm lễ thắp hương gia tiên và cắt bánh chúc mừng hạnh phúc
+              đôi uyên ương.</p>
           </article>
 
           <article class="schedule-card schedule-right" data-reveal="fade-right">
             <span class="schedule-dot"></span>
             <span class="story-date" data-field="sched4Time">10:30 Sáng</span>
             <h3 data-field="sched4Title">Ăn Tiệc &amp; Chung Vui</h3>
-            <p data-field="sched4Desc">Khai tiệc, nâng ly chúc mừng và cùng gia đình, bạn bè lưu giữ những khoảnh khắc đáng nhớ.</p>
+            <p data-field="sched4Desc">Khai tiệc, nâng ly chúc mừng và cùng gia đình, bạn bè lưu giữ những khoảnh khắc
+              đáng nhớ.</p>
           </article>
         </div>
       </div>
@@ -1437,7 +1569,8 @@
           <div class="event-lunar" data-field="lunarDate">Tức ngày 20 tháng 11 năm Bính Ngọ</div>
           <div class="event-venue" data-field="brideVenue">Tư Gia Nhà Gái</div>
           <div class="event-addr" data-field="brideVenueAddr">Thôn 7, xã Hiền Lương, tỉnh Phú Thọ</div>
-          <a class="btn-outline-olive shimmer-btn" href="https://maps.app.goo.gl/rEmfYEjcz4Y9aD5e7" target="_blank" rel="noopener">
+          <a class="btn-outline-olive shimmer-btn" href="https://maps.app.goo.gl/rEmfYEjcz4Y9aD5e7" target="_blank"
+            rel="noopener">
             📍 Xem bản đồ Google Maps
           </a>
         </div>
@@ -1448,7 +1581,8 @@
           <div class="event-lunar" data-field="lunarDate">Tức ngày 20 tháng 11 năm Bính Ngọ</div>
           <div class="event-venue" data-field="groomVenue">Tư Gia Nhà Trai</div>
           <div class="event-addr" data-field="groomVenueAddr">Thôn 22, xã Hiền Lương, tỉnh Phú Thọ</div>
-          <a class="btn-outline-olive shimmer-btn" href="https://maps.app.goo.gl/k2GAuvjcGvWNtXHd7" target="_blank" rel="noopener">
+          <a class="btn-outline-olive shimmer-btn" href="https://maps.app.goo.gl/k2GAuvjcGvWNtXHd7" target="_blank"
+            rel="noopener">
             📍 Xem bản đồ Google Maps
           </a>
         </div>
@@ -1464,27 +1598,33 @@
       </div>
 
       <div class="album-grid">
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.04s;" data-caption="Sánh bước rạng rỡ giữa nắng vườn">
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.04s;"
+          data-caption="Sánh bước rạng rỡ giữa nắng vườn">
           <img src="images/album-1.jpg" alt="Sánh bước rạng rỡ giữa nắng vườn" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Sánh bước rạng rỡ giữa nắng vườn</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.10s;" data-caption="Cùng viết nên trang đầu hạnh phúc">
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.10s;"
+          data-caption="Cùng viết nên trang đầu hạnh phúc">
           <img src="images/album-2.jpg" alt="Cùng viết nên trang đầu hạnh phúc" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Cùng viết nên trang đầu hạnh phúc</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.16s;" data-caption="Thanh lịch & dịu dàng trong khung hình">
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.16s;"
+          data-caption="Thanh lịch & dịu dàng trong khung hình">
           <img src="images/album-3.jpg" alt="Thanh lịch & dịu dàng trong khung hình" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Thanh lịch &amp; dịu dàng trong khung hình</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.08s;" data-caption="Gìn giữ nét duyên truyền thống ngày Hỷ">
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.08s;"
+          data-caption="Gìn giữ nét duyên truyền thống ngày Hỷ">
           <img src="images/album-4.jpg" alt="Gìn giữ nét duyên truyền thống ngày Hỷ" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Gìn giữ nét duyên truyền thống ngày Hỷ</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.14s;" data-caption="Lời hẹn ước ngọt ngào bên nhau">
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.14s;"
+          data-caption="Lời hẹn ước ngọt ngào bên nhau">
           <img src="images/album-5.jpg" alt="Lời hẹn ước ngọt ngào bên nhau" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Lời hẹn ước ngọt ngào bên nhau</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.20s;" data-caption="Trọn vẹn yêu thương ngày chung đôi">
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.20s;"
+          data-caption="Trọn vẹn yêu thương ngày chung đôi">
           <img src="images/album-6.jpg" alt="Trọn vẹn yêu thương ngày chung đôi" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Trọn vẹn yêu thương ngày chung đôi</span>
         </div>
@@ -1501,7 +1641,8 @@
 
       <div class="welcome-note-box" data-reveal="fade-up" style="--reveal-delay: 0.1s;">
         <p class="welcome-quote">
-          “Hạnh phúc lớn nhất của chúng mình trong ngày trọng đại là được đón tiếp và nâng ly chung vui cùng gia đình, người thân và những người bạn trân quý.”
+          “Hạnh phúc lớn nhất của chúng mình trong ngày trọng đại là được đón tiếp và nâng ly chung vui cùng gia đình,
+          người thân và những người bạn trân quý.”
         </p>
 
         <div class="note-tips-grid">
@@ -1514,7 +1655,8 @@
           <div class="note-tip-card">
             <span class="note-tip-icon">🚗</span>
             <strong>Điểm Đỗ Xe Thuận Tiện</strong>
-            <p>Khu vực để xe máy và ô tô được bố trí thuận tiện ngay gần tư gia hai bên để mọi người yên tâm chung vui.</p>
+            <p>Khu vực để xe máy và ô tô được bố trí thuận tiện ngay gần tư gia hai bên để mọi người yên tâm chung vui.
+            </p>
           </div>
 
           <div class="note-tip-card">
@@ -1540,7 +1682,8 @@
           <form id="rsvp-form">
             <div class="form-group">
               <label for="rsvp-name">Tên khách mời</label>
-              <input id="rsvp-name" class="form-control" type="text" placeholder="Ví dụ: Anh Minh, Chị Lan, Gia đình bác Hùng..." required />
+              <input id="rsvp-name" class="form-control" type="text"
+                placeholder="Ví dụ: Anh Minh, Chị Lan, Gia đình bác Hùng..." required />
             </div>
 
             <div class="form-group">
@@ -1586,7 +1729,8 @@
 
             <div class="form-group">
               <label for="rsvp-note">Lời nhắn ngắn cho gia đình (không bắt buộc)</label>
-              <input id="rsvp-note" class="form-control" type="text" placeholder="Ví dụ: Đi cùng gia đình, ăn chay, đến muộn chút..." />
+              <input id="rsvp-note" class="form-control" type="text"
+                placeholder="Ví dụ: Đi cùng gia đình, ăn chay, đến muộn chút..." />
             </div>
 
             <button id="rsvp-submit-btn" type="submit" class="btn-olive-solid shimmer-btn">✉ Gửi thiệp xác nhận</button>
@@ -1601,7 +1745,8 @@
 
         <!-- HỘP QUÀ MỪNG CƯỚI ĐÓNG MẶC ĐỊNH - BẤM VÀO MỚI MỞ RA -->
         <div id="gift-hamper-wrapper" class="gift-hamper-wrapper">
-          <button id="toggle-gift-box-btn" type="button" class="gift-hamper-trigger" aria-expanded="false" aria-controls="gift-drawer-panel">
+          <button id="toggle-gift-box-btn" type="button" class="gift-hamper-trigger" aria-expanded="false"
+            aria-controls="gift-drawer-panel">
             <div class="gift-hamper-content">
               <span class="gift-hamper-kicker">Bridal Gift Box</span>
               <div class="gift-hamper-title">Hộp Quà Mừng Cưới</div>
@@ -1625,7 +1770,8 @@
                   <img src="images/qr-groom.jpg" alt="Mã QR Chú Rể Thành Luân" loading="lazy" />
                 </div>
                 <div class="gift-bank-box" data-field="groomBank">BIDV - 1160156650 - NGUYEN THANH LUAN</div>
-                <button type="button" class="btn-outline-olive" style="margin-top:10px; width:100%;" onclick="copyText(weddingData.groomBank, this)">📋 Sao chép STK Chú Rể</button>
+                <button type="button" class="btn-outline-olive" style="margin-top:10px; width:100%;"
+                  onclick="copyText(weddingData.groomBank, this)">📋 Sao chép STK Chú Rể</button>
               </div>
 
               <!-- QR CÔ DÂU -->
@@ -1636,7 +1782,8 @@
                   <img src="images/qr-bride.jpg" alt="Mã QR Cô Dâu Huyền Trang" loading="lazy" />
                 </div>
                 <div class="gift-bank-box" data-field="brideBank">VietinBank - 104867866833 - TRAN HUYEN TRANG</div>
-                <button type="button" class="btn-outline-olive" style="margin-top:10px; width:100%;" onclick="copyText(weddingData.brideBank, this)">📋 Sao chép STK Cô Dâu</button>
+                <button type="button" class="btn-outline-olive" style="margin-top:10px; width:100%;"
+                  onclick="copyText(weddingData.brideBank, this)">📋 Sao chép STK Cô Dâu</button>
               </div>
             </div>
 
@@ -1659,9 +1806,15 @@
       <div class="guestbook-pinboard-layout">
         <div class="rsvp-card" data-reveal="fade-left">
           <div class="wish-presets" aria-label="Gợi ý lời chúc nhanh">
-            <button type="button" class="wish-preset-btn" data-preset="Chúc Thành Luân & Huyền Trang trăm năm hạnh phúc, sớm đón tin vui nhé!">✨ Trăm năm hạnh phúc</button>
-            <button type="button" class="wish-preset-btn" data-preset="Chúc hai bạn luôn yêu thương, thấu hiểu và xây dựng tổ ấm thật bình yên.">🌿 Tổ ấm bình yên</button>
-            <button type="button" class="wish-preset-btn" data-preset="Mừng ngày chung đôi của hai bạn! Chúc đôi uyên ương mãi rạng rỡ và viên mãn.">🥂 Mừng ngày chung đôi</button>
+            <button type="button" class="wish-preset-btn"
+              data-preset="Chúc Thành Luân & Huyền Trang trăm năm hạnh phúc, sớm đón tin vui nhé!">✨ Trăm năm hạnh
+              phúc</button>
+            <button type="button" class="wish-preset-btn"
+              data-preset="Chúc hai bạn luôn yêu thương, thấu hiểu và xây dựng tổ ấm thật bình yên.">🌿 Tổ ấm bình
+              yên</button>
+            <button type="button" class="wish-preset-btn"
+              data-preset="Mừng ngày chung đôi của hai bạn! Chúc đôi uyên ương mãi rạng rỡ và viên mãn.">🥂 Mừng ngày
+              chung đôi</button>
           </div>
 
           <form id="wish-form">
@@ -1671,7 +1824,8 @@
             </div>
             <div class="form-group">
               <label for="wish-text">Lời chúc gửi tới Cô Dâu &amp; Chú Rể</label>
-              <textarea id="wish-text" class="form-control" rows="4" placeholder="Viết lời chúc rồi ghim lên bảng nhé..." required></textarea>
+              <textarea id="wish-text" class="form-control" rows="4"
+                placeholder="Viết lời chúc rồi ghim lên bảng nhé..." required></textarea>
             </div>
             <button type="submit" class="btn-olive-solid shimmer-btn">📌 Ghim lời chúc lên bảng</button>
             <p id="wish-feedback" class="wish-feedback-msg"></p>
@@ -1967,7 +2121,7 @@
           };
 
           const updatedRsvps = mergeRsvpRecords([payload], getLocalRsvps());
-          try { localStorage.setItem(LOCAL_RSVPS_KEY, JSON.stringify(updatedRsvps)); } catch (err) {}
+          try { localStorage.setItem(LOCAL_RSVPS_KEY, JSON.stringify(updatedRsvps)); } catch (err) { }
 
           if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith('http')) {
             try {
@@ -1990,12 +2144,12 @@
           if (stampBox && stampBadge && stampText) {
             stampBox.style.display = 'block';
             if (attendStatus.startsWith('Có')) {
-              stampBadge.textContent = 'ĐÃ ĐÓNG DẤU • HẸN GẶP BẠN';
-              stampText.textContent = `“Rất vui được đón tiếp ${guestName} (${guestCount}) tại ${partyName}. Cảm ơn bạn đã đồng hành cùng Thành Luân & Huyền Trang!”`;
+              stampBadge.textContent = 'ĐÃ ĐÓNG DẤU • TRÂN TRỌNG ĐÓN TIẾP';
+              stampText.textContent = `“Gia đình và Thành Luân – Huyền Trang trân trọng cảm ơn ${guestName} (${guestCount}) đã xác nhận chung vui tại ${partyName}. Rất hân hạnh được đón tiếp ${guestName} trong ngày trọng đại!”`;
               if (typeof spawnBurst === 'function') spawnBurst(window.innerWidth / 2, window.innerHeight / 2, 26);
             } else {
-              stampBadge.textContent = 'ĐÃ GHI NHẬN • TÌNH CẢM TRỌN VẸN';
-              stampText.textContent = `“Cảm ơn ${guestName} đã gửi lời nhắn yêu thương! Dù bận việc, tình cảm của bạn vẫn luôn ấm áp trong ngày vui của chúng mình.”`;
+              stampBadge.textContent = 'ĐÃ GHI NHẬN • TRÂN TRỌNG TÌNH CẢM';
+              stampText.textContent = `“Gia đình và Thành Luân – Huyền Trang trân trọng cảm ơn ${guestName} đã gửi lời chúc phúc tốt đẹp. Dù bận việc không tới chung vui được, tình cảm của ${guestName} vẫn luôn được gia đình trân trọng.”`;
             }
           }
 
@@ -2113,7 +2267,7 @@
             if (!exists) merged.push(def);
           });
 
-          try { localStorage.setItem(LOCAL_WISHES_KEY, JSON.stringify(merged)); } catch (e) {}
+          try { localStorage.setItem(LOCAL_WISHES_KEY, JSON.stringify(merged)); } catch (e) { }
           renderSharedWishes(merged, false);
         } catch (err) {
           console.warn('Không tải được lời chúc từ Google Sheet:', err);
@@ -2163,7 +2317,7 @@
           };
 
           const mergedList = [newWish, ...getCurrentNotesFromDOM()];
-          try { localStorage.setItem(LOCAL_WISHES_KEY, JSON.stringify(mergedList)); } catch (err) {}
+          try { localStorage.setItem(LOCAL_WISHES_KEY, JSON.stringify(mergedList)); } catch (err) { }
           renderSharedWishes(mergedList, true);
 
           if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith('http')) {
@@ -2201,4 +2355,5 @@
     })();
   </script>
 </body>
+
 </html>
