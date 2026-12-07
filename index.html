@@ -52,12 +52,22 @@
     /* Họa tiết trang trí tinh tế trên màn hình phong bì */
     #envelope-overlay {
       position: fixed;
+      inset: 0;
+      width: 100vw;
+      max-width: 100%;
+      min-height: 100dvh;
       overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(20px, 4.5vw, 44px) clamp(14px, 4vw, 28px);
+      box-sizing: border-box;
     }
 
     .env-ornament-frame {
       position: absolute;
-      inset: 18px;
+      inset: clamp(10px, 2.5vw, 18px);
       border: 1px solid rgba(197, 160, 89, 0.28);
       border-radius: 22px;
       pointer-events: none;
@@ -83,13 +93,13 @@
     .env-botanical-left {
       top: -12px;
       left: -18px;
-      width: clamp(150px, 28vw, 250px);
+      width: clamp(120px, 24vw, 250px);
     }
 
     .env-botanical-right {
       bottom: -14px;
       right: -18px;
-      width: clamp(150px, 28vw, 250px);
+      width: clamp(120px, 24vw, 250px);
       transform: rotate(180deg);
     }
 
@@ -98,6 +108,44 @@
     .wax-hint-caption {
       position: relative;
       z-index: 2;
+      max-width: 100%;
+    }
+
+    .envelope-header-note {
+      width: 100%;
+      max-width: 680px;
+      text-align: center;
+      padding: 0 8px;
+      box-sizing: border-box;
+    }
+
+    #envelope-overlay .couple-preview {
+      font-size: clamp(24px, 6.2vw, 44px);
+      line-height: 1.24;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    #envelope-overlay .envelope-stage {
+      width: 100%;
+      max-width: min(440px, calc(100vw - 44px));
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: clamp(12px, 3vw, 22px) auto;
+    }
+
+    #envelope-overlay .envelope-body {
+      width: 100% !important;
+      max-width: 100% !important;
+      aspect-ratio: 1.42 / 1;
+      height: auto !important;
+      min-height: 185px;
+    }
+
+    #envelope-overlay .wax-seal-trigger {
+      width: clamp(64px, 16vw, 86px) !important;
+      height: clamp(64px, 16vw, 86px) !important;
     }
 
     .guest-invite-rule {
@@ -113,22 +161,6 @@
       font-size: 15px;
       color: #6E7B5B;
       margin-top: 2px;
-    }
-
-    @media (max-width: 720px) {
-      .env-ornament-frame {
-        inset: 10px;
-        border-radius: 16px;
-      }
-      .env-ornament-frame::before {
-        inset: 4px;
-        border-radius: 13px;
-      }
-      .env-botanical-left,
-      .env-botanical-right {
-        width: clamp(115px, 34vw, 165px);
-        opacity: 0.26;
-      }
     }
 
     /* Placeholder shimmer mượt mà cho ảnh khi đang tải trên mạng chậm */
@@ -668,12 +700,12 @@
       line-height: 1.5;
     }
 
-    /* 8. Sổ lưu bút kiểu bảng ghim (Pinboard) */
+    /* 8. Sổ lưu bút kiểu bảng ghim (Pinboard) - GIỮ GIM LỆCH LỆCH TỰ NHIÊN */
     .guestbook-pinboard-layout {
       max-width: 1040px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 340px 1fr;
+      grid-template-columns: 340px minmax(0, 1fr);
       gap: 24px;
       align-items: start;
     }
@@ -715,6 +747,9 @@
 
     .pinboard-frame {
       position: relative;
+      width: 100%;
+      min-width: 0;
+      box-sizing: border-box;
       background-color: #EFECE1;
       background-image: radial-gradient(rgba(75, 91, 53, 0.14) 1px, transparent 1px);
       background-size: 16px 16px;
@@ -735,30 +770,37 @@
     }
 
     .pinboard-header-tag {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(197, 160, 89, 0.45);
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 4px 6px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto 18px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(197, 160, 89, 0.48);
       color: var(--olive-dark);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 0.8px;
+      letter-spacing: 0.6px;
       text-transform: uppercase;
-      padding: 5px 14px;
-      border-radius: 999px;
-      margin-bottom: 18px;
+      text-align: center;
+      line-height: 1.45;
+      padding: 7px 14px;
+      border-radius: 14px;
+      box-sizing: border-box;
       box-shadow: 0 4px 10px rgba(54, 67, 36, 0.06);
     }
 
     .wishes-list.pinboard-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px 16px;
       align-items: start;
       max-height: none;
       overflow: visible;
-      padding: 4px;
+      padding: 6px 4px;
     }
 
     .pinboard-grid .wish-item {
@@ -768,16 +810,18 @@
       border-radius: 4px 4px 14px 4px;
       padding: 26px 16px 16px;
       box-shadow: 0 10px 20px rgba(48, 58, 33, 0.11);
-      transform: rotate(var(--note-tilt, -1.2deg));
+      transform: rotate(var(--note-tilt, -1.4deg)) translateY(var(--note-shift, 0px));
       transition: transform 0.5s var(--ease-silky), box-shadow 0.45s ease, z-index 0s;
+      overflow-wrap: break-word;
     }
 
-    .pinboard-grid .wish-item:nth-child(3n + 1) { background: #FFFDF6; --note-tilt: -1.4deg; }
-    .pinboard-grid .wish-item:nth-child(3n + 2) { background: #F7FAF1; --note-tilt: 1.5deg; }
-    .pinboard-grid .wish-item:nth-child(3n + 3) { background: #FDF8EC; --note-tilt: -0.8deg; }
+    .pinboard-grid .wish-item:nth-child(4n + 1) { background: #FFFDF6; --note-tilt: -2.1deg; --note-shift: 0px; }
+    .pinboard-grid .wish-item:nth-child(4n + 2) { background: #F7FAF1; --note-tilt: 2.3deg;  --note-shift: 10px; }
+    .pinboard-grid .wish-item:nth-child(4n + 3) { background: #FDF8EC; --note-tilt: 1.7deg;  --note-shift: -4px; }
+    .pinboard-grid .wish-item:nth-child(4n + 4) { background: #F9FBF3; --note-tilt: -2.4deg; --note-shift: 8px; }
 
     .pinboard-grid .wish-item:hover {
-      transform: rotate(0deg) translate3d(0, -4px, 0) scale(1.02);
+      transform: rotate(0deg) translateY(0px) translate3d(0, -4px, 0) scale(1.02);
       box-shadow: 0 16px 30px rgba(48, 58, 33, 0.18);
       z-index: 5;
     }
@@ -837,7 +881,7 @@
     @keyframes pinDropBounce {
       0% { opacity: 0; transform: scale(1.16) rotate(4deg) translate3d(0, -14px, 0); }
       70% { opacity: 1; transform: scale(0.98) rotate(-1deg) translate3d(0, 2px, 0); }
-      100% { opacity: 1; transform: rotate(var(--note-tilt, -1.2deg)); }
+      100% { opacity: 1; transform: rotate(var(--note-tilt, -1.4deg)) translateY(var(--note-shift, 0px)); }
     }
 
     /* 9. Lightbox có nút đóng, chuyển ảnh trái/phải & caption */
@@ -888,22 +932,51 @@
        ===================================================================== */
     @media (max-width: 860px) {
       .guestbook-pinboard-layout {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
     @media (max-width: 720px) {
-      /* Giảm khoảng cách thừa giữa các section trên mobile */
+      #envelope-overlay {
+        padding: 24px 14px;
+      }
+
+      #envelope-overlay .sub-label {
+        font-size: 10.5px;
+        letter-spacing: 2px;
+      }
+
+      #envelope-overlay .couple-preview {
+        font-size: clamp(21px, 6.4vw, 29px);
+        line-height: 1.25;
+        white-space: nowrap;
+      }
+
+      #envelope-overlay .envelope-stage {
+        max-width: calc(100vw - 44px);
+        margin: 16px auto;
+      }
+
+      #envelope-overlay .envelope-body {
+        min-height: 176px;
+      }
+
+      #envelope-overlay .envelope-inner-card strong {
+        font-size: clamp(16px, 4.8vw, 22px);
+      }
+
+      #envelope-overlay .wax-hint-caption {
+        font-size: 12px;
+      }
+
       .wedding-wrapper > section {
         padding: 46px 14px !important;
       }
 
-      /* Giữ font input >= 16px để trình duyệt điện thoại không tự zoom lệch trang */
       .form-control {
         font-size: 16px !important;
       }
 
-      /* Chỉnh Hero gọn đẹp trên điện thoại */
       .hero-section {
         padding-top: 76px !important;
         padding-bottom: 44px !important;
@@ -917,7 +990,7 @@
       }
 
       .hero-names {
-        font-size: clamp(38px, 11.5vw, 52px) !important;
+        font-size: clamp(34px, 10.5vw, 48px) !important;
         line-height: 1.18 !important;
         margin: 10px 0 !important;
         word-break: keep-all;
@@ -961,7 +1034,6 @@
         font-size: 22px !important;
       }
 
-      /* Tiêu đề mục & thẻ gia đình / sự kiện gọn gàng */
       .section-title {
         font-size: clamp(28px, 8vw, 36px) !important;
         line-height: 1.22 !important;
@@ -979,7 +1051,6 @@
         font-size: 32px !important;
       }
 
-      /* Lịch trình hôn lễ trên mobile không bị đẩy lệch chữ */
       .schedule-card {
         padding: 16px 14px !important;
       }
@@ -1003,7 +1074,6 @@
         padding: 16px 8px 7px;
       }
 
-      /* Hộp quà & QR vừa khít màn hình điện thoại */
       .gift-hamper-trigger {
         padding: 16px 16px;
       }
@@ -1035,11 +1105,30 @@
         height: 156px;
       }
 
-      /* Bảng ghim & nút nhạc gọn góc màn hình */
+      .guestbook-pinboard-layout,
+      .guestbook-pinboard-layout > *,
+      .pinboard-frame,
+      .wishes-list.pinboard-grid {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        box-sizing: border-box;
+      }
+
       .music-player-widget {
         padding: 6px 11px !important;
         font-size: 11px !important;
         max-width: calc(100vw - 24px);
+      }
+
+      footer {
+        padding: 36px 16px 86px !important;
+      }
+
+      footer .script {
+        font-size: clamp(27px, 7.6vw, 34px) !important;
+        line-height: 1.25 !important;
+        white-space: nowrap;
       }
 
       .lightbox-prev { left: 10px; width: 38px; height: 38px; }
@@ -1049,16 +1138,30 @@
 
     @media (max-width: 540px) {
       .wishes-list.pinboard-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
+        padding: 4px 6px;
       }
       .pinboard-frame {
-        border-width: 5px;
-        padding: 18px 12px;
+        border-width: 4px;
+        border-radius: 16px;
+        padding: 16px 10px;
         max-height: 440px;
       }
+      .pinboard-grid .wish-item:nth-child(odd) {
+        --note-tilt: -1.1deg;
+        --note-shift: 0px;
+      }
+      .pinboard-grid .wish-item:nth-child(even) {
+        --note-tilt: 1.1deg;
+        --note-shift: 0px;
+      }
       .pinboard-header-tag {
+        width: 100%;
         font-size: 10px;
-        padding: 5px 10px;
+        letter-spacing: 0.4px;
+        padding: 6px 10px;
+        border-radius: 12px;
       }
     }
 
@@ -1127,7 +1230,6 @@
 
     <div class="envelope-header-note">
       <div class="sub-label">Trân Trọng Kính Mời</div>
-      <!-- TÊN KHÁCH MỜI RIÊNG QUA THAM SỐ ?to=... -->
       <div id="guest-name-badge" style="display:none; font-family:'Cormorant Garamond',serif; font-size:clamp(26px,5.2vw,36px); font-weight:700; color:#4B5B35; margin:4px 0 2px; letter-spacing:0.4px;"></div>
       <div id="guest-invite-decor" style="display:none;">
         <div class="guest-invite-rule"></div>
@@ -1353,7 +1455,7 @@
       </div>
     </section>
 
-    <!-- ALBUM ẢNH CƯỚI (LAZY LOAD + SHIMMER CHỐNG TẢI CHẬM) -->
+    <!-- ALBUM ẢNH CƯỚI -->
     <section style="background: #F4F6EE;">
       <div class="section-header" data-reveal="fade-up">
         <span class="section-kicker">Pre-Wedding Gallery</span>
@@ -1362,29 +1464,29 @@
       </div>
 
       <div class="album-grid">
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.04s;" data-caption="Ánh mắt dịu dàng ngày chung đôi">
-          <img src="images/album-1.jpg" alt="Album cưới 1" loading="lazy" decoding="async" />
-          <span class="album-caption-badge">Ánh mắt dịu dàng ngày chung đôi</span>
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.04s;" data-caption="Sánh bước rạng rỡ giữa nắng vườn">
+          <img src="images/album-1.jpg" alt="Sánh bước rạng rỡ giữa nắng vườn" loading="lazy" decoding="async" />
+          <span class="album-caption-badge">Sánh bước rạng rỡ giữa nắng vườn</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.10s;" data-caption="Nắm tay đi qua bao mùa yêu thương">
-          <img src="images/album-2.jpg" alt="Album cưới 2" loading="lazy" decoding="async" />
-          <span class="album-caption-badge">Nắm tay đi qua bao mùa yêu thương</span>
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.10s;" data-caption="Cùng viết nên trang đầu hạnh phúc">
+          <img src="images/album-2.jpg" alt="Cùng viết nên trang đầu hạnh phúc" loading="lazy" decoding="async" />
+          <span class="album-caption-badge">Cùng viết nên trang đầu hạnh phúc</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.16s;" data-caption="Khoảnh khắc bình yên giữa nắng nhẹ">
-          <img src="images/album-3.jpg" alt="Album cưới 3" loading="lazy" decoding="async" />
-          <span class="album-caption-badge">Khoảnh khắc bình yên giữa nắng nhẹ</span>
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.16s;" data-caption="Thanh lịch & dịu dàng trong khung hình">
+          <img src="images/album-3.jpg" alt="Thanh lịch & dịu dàng trong khung hình" loading="lazy" decoding="async" />
+          <span class="album-caption-badge">Thanh lịch &amp; dịu dàng trong khung hình</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.08s;" data-caption="Nụ cười rạng rỡ trong ngày trọng đại">
-          <img src="images/album-4.jpg" alt="Album cưới 4" loading="lazy" decoding="async" />
-          <span class="album-caption-badge">Nụ cười rạng rỡ trong ngày trọng đại</span>
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.08s;" data-caption="Gìn giữ nét duyên truyền thống ngày Hỷ">
+          <img src="images/album-4.jpg" alt="Gìn giữ nét duyên truyền thống ngày Hỷ" loading="lazy" decoding="async" />
+          <span class="album-caption-badge">Gìn giữ nét duyên truyền thống ngày Hỷ</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.14s;" data-caption="Lời hẹn ước trọn đời bên nhau">
-          <img src="images/album-5.jpg" alt="Album cưới 5" loading="lazy" decoding="async" />
-          <span class="album-caption-badge">Lời hẹn ước trọn đời bên nhau</span>
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.14s;" data-caption="Lời hẹn ước ngọt ngào bên nhau">
+          <img src="images/album-5.jpg" alt="Lời hẹn ước ngọt ngào bên nhau" loading="lazy" decoding="async" />
+          <span class="album-caption-badge">Lời hẹn ước ngọt ngào bên nhau</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.20s;" data-caption="Hạnh phúc đong đầy khi về chung một nhà">
-          <img src="images/album-6.jpg" alt="Album cưới 6" loading="lazy" decoding="async" />
-          <span class="album-caption-badge">Hạnh phúc đong đầy khi về chung một nhà</span>
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.20s;" data-caption="Trọn vẹn yêu thương ngày chung đôi">
+          <img src="images/album-6.jpg" alt="Trọn vẹn yêu thương ngày chung đôi" loading="lazy" decoding="async" />
+          <span class="album-caption-badge">Trọn vẹn yêu thương ngày chung đôi</span>
         </div>
       </div>
     </section>
@@ -1424,7 +1526,7 @@
       </div>
     </section>
 
-    <!-- XÁC NHẬN THAM DỰ (LƯU GOOGLE SHEET) & HỘP QUÀ MỪNG CƯỚI (BẤM VÀO MỚI MỞ RA) -->
+    <!-- XÁC NHẬN THAM DỰ (LƯU GOOGLE SHEET) & HỘP QUÀ MỪNG CƯỚI -->
     <section style="background: #F4F6EE;">
       <div class="section-header" data-reveal="fade-up">
         <span class="section-kicker">R.S.V.P &amp; Gift Box</span>
@@ -1464,11 +1566,11 @@
               <div class="form-group">
                 <label for="rsvp-party">Buổi chung vui</label>
                 <select id="rsvp-party" class="form-control">
-                <option value="Tiệc nhà gái (15:30 • 27/12)">Tiệc Nhà Gái (15:30 • 27/12)</option>
-                <option value="Lễ Vu Quy Nhà Gái (09:00 • 28/12)">Lễ Vu Quy Nhà Gái (09:00 • 28/12)</option>
-                <option value="Tiệc Nhà Trai (10:00 • 28/12)">Lễ Thành Hôn Nhà Trai  (10:00 • 28/12)</option>
-                <option value="Gửi lời chúc từ xa">Gửi lời chúc từ xa</option>
-              </select>
+                  <option value="Tiệc nhà gái (15:30 • 27/12)">Tiệc Nhà Gái (15:30 • 27/12)</option>
+                  <option value="Lễ Vu Quy Nhà Gái (09:00 • 28/12)">Lễ Vu Quy Nhà Gái (09:00 • 28/12)</option>
+                  <option value="Tiệc Nhà Trai (10:00 • 28/12)">Lễ Thành Hôn Nhà Trai (10:00 • 28/12)</option>
+                  <option value="Gửi lời chúc từ xa">Gửi lời chúc từ xa</option>
+                </select>
               </div>
 
               <div class="form-group">
@@ -1609,8 +1711,9 @@
   <!-- SCRIPT NÂNG CẤP TRỰC TIẾP TRONG INDEX -->
   <script>
     (function () {
-      // DÁN LINK GOOGLE APPS SCRIPT WEB APP CỦA BẠN VÀO DÒNG DƯỚI ĐÂY:
       const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz7dlMhN_DQuTEoGwddPVZvotp8t_xk2iXnxAZ22W7BLLW4Gi4tRDrKhitewFL1FavW-A/exec';
+      const LOCAL_WISHES_KEY = 'olive_wedding_wishes_v1';
+      const LOCAL_RSVPS_KEY = 'olive_wedding_rsvps_v1';
 
       const updatedDefaults = {
         groomName: 'Thành Luân',
@@ -1652,6 +1755,16 @@
         if (typeof applyWeddingData === 'function') applyWeddingData();
       }
 
+      function escapeHtml(str) {
+        return String(str || '').replace(/[&<>"']/g, (ch) => ({
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[ch]));
+      }
+
       // Hiển thị tên khách mời riêng theo tham số ?to=... trên URL và ẩn tên cô dâu chú rể trên phong bì
       const urlParams = new URLSearchParams(window.location.search);
       const invitedGuest = (urlParams.get('to') || urlParams.get('khach') || '').trim();
@@ -1679,7 +1792,7 @@
         }
       }
 
-      // 0. Làm mượt quá trình hiển thị ảnh & tắt khung shimmer khi ảnh tải xong
+      // Làm mượt quá trình hiển thị ảnh & tắt khung shimmer khi ảnh tải xong
       document.querySelectorAll('.hero-arch-inner img, .album-card img, .gift-qr-frame img').forEach((img) => {
         const markLoaded = () => {
           img.classList.add('is-loaded');
@@ -1693,7 +1806,7 @@
         }
       });
 
-      // 1. Mốc timeline bừng sáng khi đường chỉ vàng đi qua
+      // Mốc timeline bừng sáng khi đường chỉ vàng đi qua
       const scheduleCards = document.querySelectorAll('.schedule-card');
       function updateTimelineGlow() {
         const triggerLine = window.innerHeight * 0.66;
@@ -1709,7 +1822,7 @@
       window.addEventListener('scroll', updateTimelineGlow, { passive: true });
       updateTimelineGlow();
 
-      // 2. Thả hạt ánh sáng vàng dịu khi di chuột / chạm trên màn hình
+      // Thả hạt ánh sáng vàng dịu khi di chuột / chạm trên màn hình
       let lastTrailTime = 0;
       function emitCursorSparkle(x, y) {
         const now = performance.now();
@@ -1725,7 +1838,7 @@
         }
       }, { passive: true });
 
-      // 3. Fade-in âm lượng mượt mà cho file nhạc Lễ Đường (Kai Đinh)
+      // Fade-in âm lượng mượt mà cho file nhạc Lễ Đường (Kai Đinh)
       const bgAudio = document.getElementById('bg-audio');
       if (bgAudio) {
         bgAudio.addEventListener('play', () => {
@@ -1742,7 +1855,7 @@
         });
       }
 
-      // 4. Đóng/mở Hộp Quà Mừng Cưới khi bấm vào
+      // Đóng/mở Hộp Quà Mừng Cưới khi bấm vào
       const giftWrapper = document.getElementById('gift-hamper-wrapper');
       const toggleGiftBtn = document.getElementById('toggle-gift-box-btn');
       const closeGiftDrawerBtn = document.getElementById('close-gift-drawer-btn');
@@ -1778,7 +1891,30 @@
         closeGiftDrawerBtn.addEventListener('click', () => setGiftDrawerOpen(false));
       }
 
-      // 5. Tương tác thẻ chọn RSVP & Gửi thẳng vào Google Sheet
+      function mergeRsvpRecords(listA, listB) {
+        const result = [];
+        [...(listA || []), ...(listB || [])].forEach((item) => {
+          if (!item || !item.name) return;
+          const exists = result.some(
+            (r) =>
+              String(r.name).trim() === String(item.name).trim() &&
+              String(r.party || '').trim() === String(item.party || '').trim() &&
+              String(r.guests || '').trim() === String(item.guests || '').trim()
+          );
+          if (!exists) result.push(item);
+        });
+        return result;
+      }
+
+      function getLocalRsvps() {
+        try {
+          return JSON.parse(localStorage.getItem(LOCAL_RSVPS_KEY) || '[]');
+        } catch (e) {
+          return [];
+        }
+      }
+
+      // Tương tác thẻ chọn RSVP & Gửi thẳng vào Google Sheet
       const oldRsvpForm = document.getElementById('rsvp-form');
       if (oldRsvpForm) {
         const rsvpForm = oldRsvpForm.cloneNode(true);
@@ -1821,18 +1957,17 @@
           }
 
           const payload = {
+            type: 'rsvp',
             name: guestName,
             attend: attendStatus,
             party: partyName,
             guests: guestCount,
-            note: noteText
+            note: noteText,
+            time: new Date().toISOString()
           };
 
-          try {
-            const localRsvps = JSON.parse(localStorage.getItem('olive_wedding_rsvps_v1') || '[]');
-            localRsvps.unshift({ ...payload, time: new Date().toISOString() });
-            localStorage.setItem('olive_wedding_rsvps_v1', JSON.stringify(localRsvps));
-          } catch (err) {}
+          const updatedRsvps = mergeRsvpRecords([payload], getLocalRsvps());
+          try { localStorage.setItem(LOCAL_RSVPS_KEY, JSON.stringify(updatedRsvps)); } catch (err) {}
 
           if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith('http')) {
             try {
@@ -1865,6 +2000,9 @@
           }
 
           rsvpForm.reset();
+          if (invitedGuest && document.getElementById('rsvp-name')) {
+            document.getElementById('rsvp-name').value = invitedGuest;
+          }
           clonedTiles.forEach((t, idx) => {
             t.classList.toggle('is-selected', idx === 0);
             const r = t.querySelector('input[type="radio"]');
@@ -1873,7 +2011,7 @@
         });
       }
 
-      // 6. Lightbox có nút đóng, chuyển ảnh trái/phải & caption
+      // Lightbox có nút đóng, chuyển ảnh trái/phải & caption
       const albumCards = Array.from(document.querySelectorAll('.album-card'));
       const lb = document.getElementById('lightbox');
       const lbImg = document.getElementById('lightbox-img');
@@ -1919,11 +2057,10 @@
         if (e.key === 'ArrowRight') showLightboxAt(currentImgIdx + 1);
       });
 
-      // 7. Gắn đinh ghim 3D lên từng tờ note lời chúc, gợi ý nhanh & hiệu ứng ghim mới
+      // Bảng ghim lời chúc: gắn đinh ghim 3D + đồng bộ Google Sheet để mọi người cùng xem
       const wishesContainer = document.getElementById('wishes-list');
       const pinboardFrame = document.getElementById('pinboard-frame');
-      const wishForm = document.getElementById('wish-form');
-      const wishTextInput = document.getElementById('wish-text');
+      const oldWishForm = document.getElementById('wish-form');
       const wishFeedback = document.getElementById('wish-feedback');
 
       function attachPinsToNotes() {
@@ -1936,7 +2073,54 @@
         });
       }
 
-      attachPinsToNotes();
+      function getCurrentNotesFromDOM() {
+        if (!wishesContainer) return [];
+        return Array.from(wishesContainer.querySelectorAll('.wish-item')).map((el) => ({
+          name: (el.querySelector('strong')?.textContent || '').trim(),
+          wish: (el.querySelector('p')?.textContent || '').trim()
+        })).filter((x) => x.name || x.wish);
+      }
+
+      function renderSharedWishes(wishes, highlightFirst = false) {
+        if (!wishesContainer || !Array.isArray(wishes) || !wishes.length) return;
+        wishesContainer.innerHTML = wishes.map((item, idx) => {
+          const name = escapeHtml(item.name || 'Khách mời');
+          const wish = escapeHtml(item.wish || item.message || '');
+          const pinClass = idx === 0 && highlightFirst ? ' wish-pinned-new' : '';
+          return `<div class="wish-item${pinClass}"><span class="wish-pin"></span><strong>${name}</strong><p>${wish}</p></div>`;
+        }).join('');
+        attachPinsToNotes();
+      }
+
+      async function loadWishesFromGoogleSheet() {
+        attachPinsToNotes();
+        if (!GOOGLE_SHEET_WEBAPP_URL || !GOOGLE_SHEET_WEBAPP_URL.startsWith('http')) return;
+
+        try {
+          const res = await fetch(`${GOOGLE_SHEET_WEBAPP_URL}?action=wishes&t=${Date.now()}`, {
+            method: 'GET',
+            cache: 'no-store'
+          });
+          if (!res.ok) return;
+          const data = await res.json();
+          const sheetWishes = Array.isArray(data) ? data : (Array.isArray(data.wishes) ? data.wishes : []);
+          if (!sheetWishes.length) return;
+
+          const defaultNotes = getCurrentNotesFromDOM();
+          const merged = [...sheetWishes];
+          defaultNotes.forEach((def) => {
+            const exists = merged.some((w) => w.name === def.name && w.wish === def.wish);
+            if (!exists) merged.push(def);
+          });
+
+          try { localStorage.setItem(LOCAL_WISHES_KEY, JSON.stringify(merged)); } catch (e) {}
+          renderSharedWishes(merged, false);
+        } catch (err) {
+          console.warn('Không tải được lời chúc từ Google Sheet:', err);
+        }
+      }
+
+      loadWishesFromGoogleSheet();
 
       if (wishesContainer && typeof MutationObserver !== 'undefined') {
         const pinObserver = new MutationObserver(() => attachPinsToNotes());
@@ -1945,27 +2129,73 @@
 
       document.querySelectorAll('.wish-preset-btn').forEach((btn) => {
         btn.addEventListener('click', () => {
-          if (!wishTextInput) return;
-          wishTextInput.value = btn.getAttribute('data-preset') || '';
-          wishTextInput.focus();
+          const inputEl = document.getElementById('wish-text');
+          if (!inputEl) return;
+          inputEl.value = btn.getAttribute('data-preset') || '';
+          inputEl.focus();
         });
       });
 
-      if (wishForm) {
-        wishForm.addEventListener('submit', () => {
+      if (oldWishForm) {
+        const wishForm = oldWishForm.cloneNode(true);
+        oldWishForm.parentNode.replaceChild(wishForm, oldWishForm);
+
+        wishForm.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const nameEl = document.getElementById('wish-name');
+          const textEl = document.getElementById('wish-text');
+          const submitBtn = wishForm.querySelector('button[type="submit"]');
+
+          const senderName = (nameEl ? nameEl.value : '').trim();
+          const wishMessage = (textEl ? textEl.value : '').trim();
+          if (!senderName || !wishMessage) return;
+
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Đang ghim lời chúc...';
+          }
+
+          const newWish = {
+            type: 'wish',
+            name: senderName,
+            wish: wishMessage,
+            time: new Date().toISOString()
+          };
+
+          const mergedList = [newWish, ...getCurrentNotesFromDOM()];
+          try { localStorage.setItem(LOCAL_WISHES_KEY, JSON.stringify(mergedList)); } catch (err) {}
+          renderSharedWishes(mergedList, true);
+
+          if (GOOGLE_SHEET_WEBAPP_URL && GOOGLE_SHEET_WEBAPP_URL.startsWith('http')) {
+            try {
+              await fetch(GOOGLE_SHEET_WEBAPP_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(newWish)
+              });
+            } catch (err) {
+              console.warn('Không thể gửi lời chúc lên Google Sheet:', err);
+            }
+          }
+
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = '📌 Ghim lời chúc lên bảng';
+          }
+
           if (wishFeedback) {
             wishFeedback.style.display = 'block';
             wishFeedback.textContent = '📌 Đã ghim lời chúc của bạn lên bảng kỷ niệm!';
           }
-          setTimeout(() => {
-            attachPinsToNotes();
-            if (pinboardFrame) pinboardFrame.scrollTo({ top: 0, behavior: 'smooth' });
-            const firstNote = document.querySelector('#wishes-list .wish-item');
-            if (firstNote) {
-              firstNote.classList.add('wish-pinned-new');
-              setTimeout(() => firstNote.classList.remove('wish-pinned-new'), 2200);
-            }
-          }, 60);
+
+          wishForm.reset();
+          if (invitedGuest && document.getElementById('wish-name')) {
+            document.getElementById('wish-name').value = invitedGuest;
+          }
+          if (pinboardFrame) {
+            pinboardFrame.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         });
       }
     })();
