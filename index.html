@@ -2,14 +2,58 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Thiệp Cưới Online - Thành Luân &amp; Huyền Trang</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="preload" as="image" href="images/hero.jpg" />
   <link rel="stylesheet" href="css/style.css" />
 
   <style>
+    /* =====================================================================
+       0. CHỐNG TRÀN NGANG & TỐI ƯU HIỂN THỊ MOBILE TOÀN TRANG
+       ===================================================================== */
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    .wedding-wrapper {
+      overflow-x: hidden;
+    }
+
+    /* Placeholder shimmer mượt mà cho ảnh khi đang tải trên mạng chậm */
+    .hero-arch-inner,
+    .album-card,
+    .gift-qr-frame {
+      background: linear-gradient(110deg, #EFECE1 8%, #F8F6EE 18%, #EFECE1 33%);
+      background-size: 200% 100%;
+      animation: imgSkeletonShimmer 1.6s linear infinite;
+    }
+
+    .hero-arch-inner.img-ready,
+    .album-card.img-ready,
+    .gift-qr-frame.img-ready {
+      animation: none;
+      background: #F7F5EC;
+    }
+
+    @keyframes imgSkeletonShimmer {
+      to { background-position-x: -200%; }
+    }
+
+    .hero-arch-inner img,
+    .album-card img {
+      opacity: 0;
+      transition: opacity 0.55s ease, transform 0.8s var(--ease-silky);
+    }
+
+    .hero-arch-inner img.is-loaded,
+    .album-card img.is-loaded {
+      opacity: 1;
+    }
+
     /* 1. Ánh kim lướt chéo & nhịp thở dịu cho khung ảnh vòm chính */
     body.invitation-revealed .hero-arch-frame {
       animation: archBreath 7.5s ease-in-out infinite;
@@ -107,7 +151,7 @@
 
     .welcome-quote {
       font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(20px, 3vw, 24px);
+      font-size: clamp(19px, 3vw, 24px);
       font-style: italic;
       color: var(--olive-dark);
       line-height: 1.65;
@@ -179,9 +223,7 @@
       transform: translate3d(0, 0, 0);
     }
 
-    /* =====================================================================
-       6. RSVP ĐỘC ĐÁO DẠNG THIỆP PHẢN HỒI & CON DẤU XÁC NHẬN
-       ===================================================================== */
+    /* 6. RSVP dạng thiệp phản hồi & con dấu xác nhận */
     .rsvp-showcase {
       max-width: 780px;
       margin: 0 auto;
@@ -240,20 +282,9 @@
       pointer-events: none;
     }
 
-    .rsvp-choice-tile .choice-emoji {
-      font-size: 20px;
-    }
-
-    .rsvp-choice-tile .choice-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--olive-dark);
-    }
-
-    .rsvp-choice-tile .choice-sub {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
+    .rsvp-choice-tile .choice-emoji { font-size: 20px; }
+    .rsvp-choice-tile .choice-title { font-size: 13px; font-weight: 700; color: var(--olive-dark); }
+    .rsvp-choice-tile .choice-sub { font-size: 11px; color: var(--text-muted); }
 
     .rsvp-choice-tile.is-selected {
       border-color: var(--gold-foil);
@@ -301,9 +332,7 @@
       line-height: 1.45;
     }
 
-    /* =====================================================================
-       7. HỘP QUÀ MỪNG CƯỚI ĐÓNG MẶC ĐỊNH - BẤM VÀO MỚI MỞ RA (2 QR)
-       ===================================================================== */
+    /* 7. Hộp quà mừng cưới đóng mặc định - bấm vào mới mở ra (2 QR) */
     .gift-hamper-wrapper {
       width: 100%;
       display: flex;
@@ -335,8 +364,8 @@
       position: absolute;
       top: 0;
       bottom: 0;
-      left: 48px;
-      width: 11px;
+      left: 44px;
+      width: 10px;
       background: linear-gradient(180deg, #E8CE96, #C5A059 50%, #9A7734);
       opacity: 0.92;
     }
@@ -349,7 +378,7 @@
     .gift-hamper-content {
       position: relative;
       z-index: 2;
-      padding-left: 46px;
+      padding-left: 42px;
       text-align: left;
     }
 
@@ -373,17 +402,18 @@
       font-size: 11.5px;
       color: rgba(255, 253, 247, 0.84);
       margin-top: 3px;
+      line-height: 1.4;
     }
 
     .gift-ribbon-bow {
       position: relative;
       z-index: 2;
-      width: 46px;
-      height: 46px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #F7E5B4, #C5A059);
       color: #2B351E;
-      font-size: 21px;
+      font-size: 20px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -396,7 +426,6 @@
       transform: rotate(180deg);
     }
 
-    /* Khung nội dung hộp quà chỉ mở ra khi bấm */
     .gift-drawer-panel {
       display: none;
       width: 100%;
@@ -414,14 +443,8 @@
     }
 
     @keyframes giftPanelReveal {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, -12px, 0) scale(0.98);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1);
-      }
+      0% { opacity: 0; transform: translate3d(0, -12px, 0) scale(0.98); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
     .gift-drawer-topbar {
@@ -449,12 +472,11 @@
       font-size: 11.5px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: background-color 0.3s ease;
     }
 
-    .gift-close-btn:hover {
-      background: rgba(232, 206, 150, 0.25);
-    }
+    .gift-close-btn:hover { background: rgba(232, 206, 150, 0.25); }
 
     .gift-dual-qr-grid {
       display: grid;
@@ -499,7 +521,6 @@
       height: 172px;
       margin: 0 auto 12px;
       padding: 8px;
-      background: #FFF;
       border: 1.5px solid rgba(197, 160, 89, 0.55);
       border-radius: 14px;
       box-shadow: 0 6px 16px rgba(54, 67, 36, 0.08);
@@ -524,6 +545,7 @@
       font-weight: 600;
       color: var(--text-main);
       line-height: 1.5;
+      overflow-wrap: anywhere;
     }
 
     .gift-memo-hint {
@@ -535,6 +557,7 @@
       font-size: 12px;
       color: #FFFDF7;
       text-align: center;
+      line-height: 1.5;
     }
 
     /* 8. Sổ lưu bút kiểu bảng ghim (Pinboard) */
@@ -597,10 +620,7 @@
       overflow-y: auto;
     }
 
-    .pinboard-frame::-webkit-scrollbar {
-      width: 6px;
-    }
-
+    .pinboard-frame::-webkit-scrollbar { width: 6px; }
     .pinboard-frame::-webkit-scrollbar-thumb {
       background: rgba(75, 91, 53, 0.32);
       border-radius: 999px;
@@ -615,7 +635,7 @@
       color: var(--olive-dark);
       font-size: 11px;
       font-weight: 600;
-      letter-spacing: 1px;
+      letter-spacing: 0.8px;
       text-transform: uppercase;
       padding: 5px 14px;
       border-radius: 999px;
@@ -644,20 +664,9 @@
       transition: transform 0.5s var(--ease-silky), box-shadow 0.45s ease, z-index 0s;
     }
 
-    .pinboard-grid .wish-item:nth-child(3n + 1) {
-      background: #FFFDF6;
-      --note-tilt: -1.4deg;
-    }
-
-    .pinboard-grid .wish-item:nth-child(3n + 2) {
-      background: #F7FAF1;
-      --note-tilt: 1.5deg;
-    }
-
-    .pinboard-grid .wish-item:nth-child(3n + 3) {
-      background: #FDF8EC;
-      --note-tilt: -0.8deg;
-    }
+    .pinboard-grid .wish-item:nth-child(3n + 1) { background: #FFFDF6; --note-tilt: -1.4deg; }
+    .pinboard-grid .wish-item:nth-child(3n + 2) { background: #F7FAF1; --note-tilt: 1.5deg; }
+    .pinboard-grid .wish-item:nth-child(3n + 3) { background: #FDF8EC; --note-tilt: -0.8deg; }
 
     .pinboard-grid .wish-item:hover {
       transform: rotate(0deg) translate3d(0, -4px, 0) scale(1.02);
@@ -718,18 +727,9 @@
     }
 
     @keyframes pinDropBounce {
-      0% {
-        opacity: 0;
-        transform: scale(1.16) rotate(4deg) translate3d(0, -14px, 0);
-      }
-      70% {
-        opacity: 1;
-        transform: scale(0.98) rotate(-1deg) translate3d(0, 2px, 0);
-      }
-      100% {
-        opacity: 1;
-        transform: rotate(var(--note-tilt, -1.2deg));
-      }
+      0% { opacity: 0; transform: scale(1.16) rotate(4deg) translate3d(0, -14px, 0); }
+      70% { opacity: 1; transform: scale(0.98) rotate(-1deg) translate3d(0, 2px, 0); }
+      100% { opacity: 1; transform: rotate(var(--note-tilt, -1.2deg)); }
     }
 
     /* 9. Lightbox có nút đóng, chuyển ảnh trái/phải & caption */
@@ -765,35 +765,19 @@
       transition: background-color 0.35s ease, transform 0.35s var(--ease-silky);
     }
 
-    .lightbox-close {
-      top: 22px;
-      right: 24px;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      font-size: 22px;
-    }
-
-    .lightbox-nav {
-      top: 50%;
-      transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      font-size: 22px;
-    }
-
+    .lightbox-close { top: 22px; right: 24px; width: 42px; height: 42px; border-radius: 50%; font-size: 22px; }
+    .lightbox-nav { top: 50%; transform: translateY(-50%); width: 44px; height: 44px; border-radius: 50%; font-size: 22px; }
     .lightbox-prev { left: 20px; }
     .lightbox-next { right: 20px; }
 
     .lightbox-close:hover,
-    .lightbox-nav:hover {
-      background: var(--olive-main);
-    }
-
+    .lightbox-nav:hover { background: var(--olive-main); }
     .lightbox-close:hover { transform: rotate(90deg); }
     .lightbox-nav:hover { transform: translateY(-50%) scale(1.06); }
 
+    /* =====================================================================
+       10. TỐI ƯU RIÊNG CHO MOBILE (CHỐNG ĐẨY CHỮ & VỠ BỐ CỤC)
+       ===================================================================== */
     @media (max-width: 860px) {
       .guestbook-pinboard-layout {
         grid-template-columns: 1fr;
@@ -801,18 +785,158 @@
     }
 
     @media (max-width: 720px) {
+      /* Giảm khoảng cách thừa giữa các section trên mobile */
+      .wedding-wrapper > section {
+        padding: 46px 14px !important;
+      }
+
+      /* Giữ font input >= 16px để trình duyệt điện thoại không tự zoom lệch trang */
+      .form-control {
+        font-size: 16px !important;
+      }
+
+      /* Chỉnh Hero gọn đẹp trên điện thoại */
+      .hero-section {
+        padding-top: 76px !important;
+        padding-bottom: 44px !important;
+      }
+
+      .hero-badge {
+        font-size: 10px !important;
+        letter-spacing: 1.5px !important;
+        padding: 5px 12px !important;
+        max-width: 94%;
+      }
+
+      .hero-names {
+        font-size: clamp(38px, 11.5vw, 52px) !important;
+        line-height: 1.18 !important;
+        margin: 10px 0 !important;
+        word-break: keep-all;
+      }
+
+      .hero-names .amp {
+        display: block;
+        font-size: 0.72em;
+        margin: 2px 0;
+      }
+
+      .hero-date-banner {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 10px !important;
+        font-size: 12px !important;
+        letter-spacing: 1.2px !important;
+        padding: 8px 14px !important;
+        max-width: 94%;
+      }
+
+      .hero-arch-frame {
+        width: min(82vw, 310px) !important;
+        height: min(106vw, 400px) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+      }
+
+      .countdown-grid {
+        gap: 8px !important;
+        max-width: 340px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .countdown-box {
+        padding: 10px 6px !important;
+      }
+
+      .countdown-box .num {
+        font-size: 22px !important;
+      }
+
+      /* Tiêu đề mục & thẻ gia đình / sự kiện gọn gàng */
+      .section-title {
+        font-size: clamp(28px, 8vw, 36px) !important;
+        line-height: 1.22 !important;
+      }
+
+      .family-card,
+      .event-card,
+      .rsvp-card,
+      .rsvp-letter-card,
+      .welcome-note-box {
+        padding: 22px 16px !important;
+      }
+
+      .family-card .person-name {
+        font-size: 32px !important;
+      }
+
+      /* Lịch trình hôn lễ trên mobile không bị đẩy lệch chữ */
+      .schedule-card {
+        padding: 16px 14px !important;
+      }
+
+      .schedule-card h3 {
+        font-size: 18px !important;
+        line-height: 1.35 !important;
+      }
+
       .note-tips-grid,
       .rsvp-choice-cards,
       .rsvp-row-two,
       .gift-dual-qr-grid {
         grid-template-columns: 1fr;
       }
+
       .album-caption-badge {
         opacity: 1;
         transform: none;
-        font-size: 13px;
+        font-size: 12.5px;
         padding: 16px 8px 7px;
       }
+
+      /* Hộp quà & QR vừa khít màn hình điện thoại */
+      .gift-hamper-trigger {
+        padding: 16px 16px;
+      }
+
+      .gift-hamper-trigger::before {
+        left: 34px;
+        width: 8px;
+      }
+
+      .gift-hamper-content {
+        padding-left: 32px;
+      }
+
+      .gift-hamper-title {
+        font-size: 21px;
+      }
+
+      .gift-drawer-panel {
+        padding: 20px 14px 18px;
+        border-radius: 18px;
+      }
+
+      .gift-drawer-topbar h3 {
+        font-size: 22px;
+      }
+
+      .gift-qr-frame {
+        width: 156px;
+        height: 156px;
+      }
+
+      /* Bảng ghim & nút nhạc gọn góc màn hình */
+      .music-player-widget {
+        padding: 6px 11px !important;
+        font-size: 11px !important;
+        max-width: calc(100vw - 24px);
+      }
+
+      .lightbox-prev { left: 10px; width: 38px; height: 38px; }
+      .lightbox-next { right: 10px; width: 38px; height: 38px; }
+      .lightbox-close { top: 14px; right: 14px; width: 38px; height: 38px; }
     }
 
     @media (max-width: 540px) {
@@ -820,9 +944,13 @@
         grid-template-columns: 1fr;
       }
       .pinboard-frame {
-        border-width: 6px;
-        padding: 20px 14px;
-        max-height: 460px;
+        border-width: 5px;
+        padding: 18px 12px;
+        max-height: 440px;
+      }
+      .pinboard-header-tag {
+        font-size: 10px;
+        padding: 5px 10px;
       }
     }
 
@@ -951,7 +1079,7 @@
 
       <div class="hero-arch-frame hero-stagger hero-stagger-4">
         <div class="hero-arch-inner">
-          <img src="images/hero.jpg" alt="Ảnh cưới Thành Luân & Huyền Trang" />
+          <img src="images/hero.jpg" alt="Ảnh cưới Thành Luân & Huyền Trang" fetchpriority="high" decoding="async" />
         </div>
       </div>
 
@@ -1079,7 +1207,7 @@
       </div>
     </section>
 
-    <!-- ALBUM ẢNH CƯỚI -->
+    <!-- ALBUM ẢNH CƯỚI (LAZY LOAD + SHIMMER CHỐNG TẢI CHẬM) -->
     <section style="background: #F4F6EE;">
       <div class="section-header" data-reveal="fade-up">
         <span class="section-kicker">Pre-Wedding Gallery</span>
@@ -1089,27 +1217,27 @@
 
       <div class="album-grid">
         <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.04s;" data-caption="Ánh mắt dịu dàng ngày chung đôi">
-          <img src="images/album-1.jpg" alt="Album cưới 1" />
+          <img src="images/album-1.jpg" alt="Album cưới 1" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Ánh mắt dịu dàng ngày chung đôi</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.12s;" data-caption="Nắm tay đi qua bao mùa yêu thương">
-          <img src="images/album-2.jpg" alt="Album cưới 2" />
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.10s;" data-caption="Nắm tay đi qua bao mùa yêu thương">
+          <img src="images/album-2.jpg" alt="Album cưới 2" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Nắm tay đi qua bao mùa yêu thương</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.20s;" data-caption="Khoảnh khắc bình yên giữa nắng nhẹ">
-          <img src="images/album-3.jpg" alt="Album cưới 3" />
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.16s;" data-caption="Khoảnh khắc bình yên giữa nắng nhẹ">
+          <img src="images/album-3.jpg" alt="Album cưới 3" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Khoảnh khắc bình yên giữa nắng nhẹ</span>
         </div>
         <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.08s;" data-caption="Nụ cười rạng rỡ trong ngày trọng đại">
-          <img src="images/album-4.jpg" alt="Album cưới 4" />
+          <img src="images/album-4.jpg" alt="Album cưới 4" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Nụ cười rạng rỡ trong ngày trọng đại</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.16s;" data-caption="Lời hẹn ước trọn đời bên nhau">
-          <img src="images/album-5.jpg" alt="Album cưới 5" />
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.14s;" data-caption="Lời hẹn ước trọn đời bên nhau">
+          <img src="images/album-5.jpg" alt="Album cưới 5" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Lời hẹn ước trọn đời bên nhau</span>
         </div>
-        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.24s;" data-caption="Hạnh phúc đong đầy khi về chung một nhà">
-          <img src="images/album-6.jpg" alt="Album cưới 6" />
+        <div class="album-card photo-curtain" data-reveal="zoom-soft" style="--reveal-delay: 0.20s;" data-caption="Hạnh phúc đong đầy khi về chung một nhà">
+          <img src="images/album-6.jpg" alt="Album cưới 6" loading="lazy" decoding="async" />
           <span class="album-caption-badge">Hạnh phúc đong đầy khi về chung một nhà</span>
         </div>
       </div>
@@ -1245,7 +1373,7 @@
                 <span class="gift-recipient-pill">Mừng Cưới Chú Rể</span>
                 <span class="gift-person-title" data-field="groomName">Thành Luân</span>
                 <div class="gift-qr-frame">
-                  <img src="images/qr-groom.svg" alt="Mã QR Chú Rể Thành Luân" />
+                  <img src="images/qr-groom.svg" alt="Mã QR Chú Rể Thành Luân" loading="lazy" />
                 </div>
                 <div class="gift-bank-box" data-field="groomBank">Vietcombank - 0011001234567 - NGUYEN THANH LUAN</div>
                 <button type="button" class="btn-outline-olive" style="margin-top:10px; width:100%;" onclick="copyText(weddingData.groomBank, this)">📋 Sao chép STK Chú Rể</button>
@@ -1256,7 +1384,7 @@
                 <span class="gift-recipient-pill">Mừng Cưới Cô Dâu</span>
                 <span class="gift-person-title" data-field="brideName">Huyền Trang</span>
                 <div class="gift-qr-frame">
-                  <img src="images/qr-bride.svg" alt="Mã QR Cô Dâu Huyền Trang" />
+                  <img src="images/qr-bride.svg" alt="Mã QR Cô Dâu Huyền Trang" loading="lazy" />
                 </div>
                 <div class="gift-bank-box" data-field="brideBank">Techcombank - 1903123456789 - TRAN HUYEN TRANG</div>
                 <button type="button" class="btn-outline-olive" style="margin-top:10px; width:100%;" onclick="copyText(weddingData.brideBank, this)">📋 Sao chép STK Cô Dâu</button>
@@ -1309,7 +1437,7 @@
     </section>
 
     <footer data-reveal="fade-up">
-      <div class="script" style="font-size: 42px; color: var(--olive-dark);">
+      <div class="script" style="font-size: 38px; color: var(--olive-dark);">
         <span data-field="groomName">Thành Luân</span> &amp; <span data-field="brideName">Huyền Trang</span>
       </div>
       <p style="font-size: 13px; color: var(--text-muted); margin-top: 6px;">
@@ -1318,7 +1446,7 @@
     </footer>
   </main>
 
-  <!-- LIGHTBOX XEM ẢNH PHÓNG TO (CÓ NÚT ĐÓNG, CHUYỂN ẢNH TRÁI/PHẢI & CHÚ THÍCH) -->
+  <!-- LIGHTBOX XEM ẢNH PHÓNG TO -->
   <div id="lightbox" class="lightbox-backdrop">
     <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Đóng ảnh">×</button>
     <button id="lightbox-prev" class="lightbox-nav lightbox-prev" type="button" aria-label="Ảnh trước">‹</button>
@@ -1335,7 +1463,7 @@
   <script>
     (function () {
       // DÁN LINK GOOGLE APPS SCRIPT WEB APP CỦA BẠN VÀO DÒNG DƯỚI ĐÂY:
-      const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz7dlMhN_DQuTEoGwddPVZvotp8t_xk2iXnxAZ22W7BLLW4Gi4tRDrKhitewFL1FavW-A/exec';
+      const GOOGLE_SHEET_WEBAPP_URL = 'DAN_LINK_WEB_APP_GOOGLE_SCRIPT_CUA_BAN_VAO_DAY';
 
       const updatedDefaults = {
         groomName: 'Thành Luân',
@@ -1376,6 +1504,20 @@
         Object.assign(weddingData, updatedDefaults);
         if (typeof applyWeddingData === 'function') applyWeddingData();
       }
+
+      // 0. Làm mượt quá trình hiển thị ảnh & tắt khung shimmer khi ảnh tải xong
+      document.querySelectorAll('.hero-arch-inner img, .album-card img, .gift-qr-frame img').forEach((img) => {
+        const markLoaded = () => {
+          img.classList.add('is-loaded');
+          if (img.parentElement) img.parentElement.classList.add('img-ready');
+        };
+        if (img.complete && img.naturalWidth > 0) {
+          markLoaded();
+        } else {
+          img.addEventListener('load', markLoaded, { once: true });
+          img.addEventListener('error', markLoaded, { once: true });
+        }
+      });
 
       // 1. Mốc timeline bừng sáng khi đường chỉ vàng đi qua
       const scheduleCards = document.querySelectorAll('.schedule-card');
