@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Thiệp Cưới Online - Thành Luân &amp; Huyền Trang</title>
 
-  <!-- THẺ XEM TRƯỚC KHI CHIA SẺ LINK (OPEN GRAPH & TWITTER CARD) -->
+  <!-- THẺ XEM TRƯỚC KHI CHIA SẺ LINK (OPEN GRAPH & TWITTER CARD - TỐI ƯU FACEBOOK & ZALO) -->
   <meta name="description"
     content="Trân trọng kính mời tới dự lễ thành hôn của Thành Luân & Huyền Trang • Thứ Hai, 28.12.2026 tại Phú Thọ." />
   <meta property="og:type" content="website" />
@@ -16,18 +16,18 @@
   <meta property="og:title" content="Thiệp Cưới Thành Luân & Huyền Trang • 28.12.2026" />
   <meta property="og:description"
     content="Trân trọng kính mời bạn tới chung vui ngày cưới của Thành Luân & Huyền Trang (Tức ngày 20 tháng 11 năm Bính Ngọ)." />
-  <meta property="og:image" content="https://thanhluan-huyentrang.online/images/anh-bia.jpg" />
-  <meta property="og:image:secure_url" content="https://thanhluan-huyentrang.online/images/anh-bia.jpg" />
+  <meta property="og:image" content="https://thanhluan-huyentrang.online/images/hero.jpg?v=202612" />
+  <meta property="og:image:secure_url" content="https://thanhluan-huyentrang.online/images/hero.jpg?v=202612" />
   <meta property="og:image:type" content="image/jpeg" />
-  <meta property="og:image:width" content="1000" />
-  <meta property="og:image:height" content="1500" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Ảnh cưới Thành Luân & Huyền Trang" />
 
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Thiệp Cưới Thành Luân & Huyền Trang • 28.12.2026" />
   <meta name="twitter:description"
     content="Trân trọng kính mời bạn tới chung vui ngày cưới của Thành Luân & Huyền Trang (28.12.2026)." />
-  <meta name="twitter:image" content="https://thanhluan-huyentrang.online/images/anh-bia.jpg" />
+  <meta name="twitter:image" content="https://thanhluan-huyentrang.online/images/hero.jpg?v=202612" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -823,7 +823,7 @@
       line-height: 1.5;
     }
 
-    /* 8. Sổ lưu bút kiểu bảng ghim (Pinboard) - GIỮ GIM LỆCH LỆCH TỰ NHIÊN */
+    /* 8. Sổ lưu bút kiểu bảng ghim (Pinboard) - GIỮ GHIM LỆCH LỆCH TỰ NHIÊN */
     .guestbook-pinboard-layout {
       max-width: 1040px;
       margin: 0 auto;
@@ -1414,7 +1414,7 @@
   <canvas id="fx-canvas"></canvas>
 
   <!-- Đặt file nhạc Lễ Đường - Kai Đinh vào audio/le-duong.mp3 -->
-  <audio id="bg-audio" src="audio/le-duong.mp3" preload="none" loop></audio>
+  <audio id="bg-audio" src="audio/le-duong.mp3" preload="auto" loop></audio>
 
   <!-- =====================================================================
 1. MÀN HÌNH PHONG BÌ 3D & CON DẤU SÁP CÀNH LÁ XANH RÊU MỞ THIỆP
@@ -2109,20 +2109,21 @@
         }
       }, { passive: true });
 
-      // Fade-in âm lượng mượt mà cho file nhạc Lễ Đường (Kai Đinh)
+      // Fade-in nhanh cho file nhạc Lễ Đường (Kai Đinh) để nghe thấy ngay khi mở thiệp
       const bgAudio = document.getElementById('bg-audio');
       if (bgAudio) {
+        try { bgAudio.load(); } catch (e) { }
         bgAudio.addEventListener('play', () => {
-          bgAudio.volume = 0.02;
-          let vol = 0.02;
+          bgAudio.volume = 0.25;
+          let vol = 0.25;
           const fadeTimer = setInterval(() => {
-            if (bgAudio.paused || vol >= 0.72) {
+            if (bgAudio.paused || vol >= 0.75) {
               clearInterval(fadeTimer);
               return;
             }
-            vol = Math.min(0.72, vol + 0.05);
+            vol = Math.min(0.75, vol + 0.1);
             bgAudio.volume = vol;
-          }, 110);
+          }, 60);
         });
       }
 
