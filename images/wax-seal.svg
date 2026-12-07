@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" width="220" height="220">
+  <defs>
+    <filter id="waxShadow" x="-18%" y="-18%" width="136%" height="142%">
+      <feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#1E2820" flood-opacity="0.38"/>
+      <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#141C16" flood-opacity="0.25"/>
+    </filter>
+    <filter id="botanicalEmboss" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="-0.9" dy="-1.1" stdDeviation="0.6" flood-color="#8FA493" flood-opacity="0.75"/>
+      <feDropShadow dx="1.3" dy="1.8" stdDeviation="1.1" flood-color="#263329" flood-opacity="0.82"/>
+    </filter>
+    <radialGradient id="sageWaxRim" cx="34%" cy="26%" r="72%">
+      <stop offset="0%" stop-color="#768B7A"/>
+      <stop offset="38%" stop-color="#566B5A"/>
+      <stop offset="78%" stop-color="#435647"/>
+      <stop offset="100%" stop-color="#2E3D31"/>
+    </radialGradient>
+    <radialGradient id="sageWaxRecess" cx="62%" cy="66%" r="72%">
+      <stop offset="0%" stop-color="#647968"/>
+      <stop offset="55%" stop-color="#526756"/>
+      <stop offset="100%" stop-color="#3C4E3F"/>
+    </radialGradient>
+    <linearGradient id="rimHighlight" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.48"/>
+      <stop offset="35%" stop-color="#D7E4D9" stop-opacity="0.16"/>
+      <stop offset="75%" stop-color="#1C261E" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.25"/>
+    </linearGradient>
+  </defs>
+  <g filter="url(#waxShadow)">
+    <path d="M110,12 C127,12 137,27 151,37 C166,47 186,53 193,69 C200,85 190,104 191,122 C192,140 202,161 191,176 C180,191 157,188 141,196 C125,204 114,213 97,210 C80,207 71,191 55,184 C39,177 19,176 13,160 C7,144 18,125 17,107 C16,89 8,70 18,55 C28,40 48,38 63,28 C78,18 93,12 110,12 Z" fill="url(#sageWaxRim)"/>
+    <path d="M110,17 C125,17 135,31 148,40 C162,49 180,55 187,70 C193,85 184,103 185,120 C186,137 195,156 185,170 C175,184 154,181 139,189 C124,197 113,205 97,202 C81,199 73,184 58,178 C43,172 25,170 19,155 C13,140 24,122 23,106 C22,89 14,72 24,58 C34,44 52,42 66,32 C80,22 95,17 110,17 Z" fill="none" stroke="url(#rimHighlight)" stroke-width="5.5"/>
+    <circle cx="107" cy="112" r="68" fill="url(#sageWaxRecess)" stroke="#334336" stroke-width="2.6"/>
+    <circle cx="107" cy="112" r="66.2" fill="none" stroke="#859A89" stroke-width="0.9" opacity="0.45"/>
+    <g filter="url(#botanicalEmboss)" fill="#586E5C" stroke="#364739" stroke-width="1.15" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M115,166 C111,152 106,136 98,120 C91,106 82,94 74,82" fill="none" stroke="#455849" stroke-width="2.6"/>
+      <path d="M108,150 C115,134 126,118 134,100 C140,86 141,72 138,60" fill="none" stroke="#455849" stroke-width="2.5"/>
+      <path d="M103,142 C90,141 79,137 72,130 C82,128 93,131 103,142 Z"/>
+      <path d="M101,141 L77,132" fill="none" stroke="#7E9482" stroke-width="0.7"/>
+      <path d="M97,125 C79,122 64,114 55,103 C68,102 84,109 97,125 Z"/>
+      <path d="M94,123 L61,106" fill="none" stroke="#7E9482" stroke-width="0.8"/>
+      <path d="M89,112 C78,106 69,97 64,87 C73,90 82,99 89,112 Z"/>
+      <path d="M84,102 C74,93 68,82 67,71 C74,77 80,88 84,102 Z"/>
+      <path d="M77,94 C65,83 59,68 60,55 C70,63 76,77 77,94 Z"/>
+      <path d="M75,90 L63,61" fill="none" stroke="#859B89" stroke-width="0.85"/>
+      <path d="M92,106 C88,93 88,80 93,69 C97,80 97,93 92,106 Z"/>
+      <path d="M85,95 C80,84 80,73 84,63 C88,73 89,84 85,95 Z"/>
+      <path d="M98,116 C98,103 102,91 109,83 C110,94 106,106 98,116 Z"/>
+      <path d="M113,154 C118,143 121,132 119,122 C113,131 111,142 113,154 Z"/>
+      <path d="M115,135 C127,134 138,129 145,122 C135,120 124,124 115,135 Z"/>
+      <path d="M117,134 L140,124" fill="none" stroke="#7E9482" stroke-width="0.7"/>
+      <path d="M123,118 C138,114 150,106 158,96 C146,96 133,104 123,118 Z"/>
+      <path d="M126,116 L152,99" fill="none" stroke="#859B89" stroke-width="0.8"/>
+      <path d="M121,114 C118,102 119,90 124,81 C127,91 126,103 121,114 Z"/>
+      <path d="M129,102 C127,90 129,79 135,70 C137,80 135,91 129,102 Z"/>
+      <path d="M133,92 C145,87 154,78 159,68 C149,70 139,79 133,92 Z"/>
+      <path d="M135,90 L154,72" fill="none" stroke="#859B89" stroke-width="0.75"/>
+      <path d="M138,76 C144,64 146,52 143,42 C137,51 135,63 138,76 Z"/>
+      <path d="M136,68 C126,60 116,56 106,57 C114,64 125,68 136,68 Z"/>
+      <path d="M133,66 L112,59" fill="none" stroke="#859B89" stroke-width="0.75"/>
+    </g>
+    <path d="M68,26 C84,18 103,16 121,21" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" opacity="0.34"/>
+    <path d="M174,64 C184,78 187,96 185,114" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" opacity="0.24"/>
+    <path d="M32,148 C25,134 24,117 26,102" fill="none" stroke="#FFFFFF" stroke-width="2.0" stroke-linecap="round" opacity="0.20"/>
+  </g>
+</svg>

@@ -1,0 +1,28 @@
+HƯỚNG DẪN SỬ DỤNG & THAY ẢNH THIỆP CƯỚI ONLINE
+=============================================
+
+1. Cấu trúc thư mục:
+   thiep-cuoi-online/
+   ├── index.html          (Trang web thiệp cưới chính - mở file này bằng trình duyệt)
+   ├── css/
+   │   └── style.css       (Giao diện tông Xanh Olive & Trắng Kem, hiệu ứng phong bì 3D)
+   ├── js/
+   │   └── main.js         (Xử lý chạm dấu sáp mở thiệp, phát nhạc nền, đếm ngược, lưu bút)
+   └── images/             (THƯ MỤC ẢNH RIÊNG ĐỂ BẠN THAY ẢNH CƯỚI & DẤU SÁP)
+       ├── wax-seal.svg    -> Con dấu sáp cành lá xanh rêu (nút mở thiệp giữa phong bì)
+       ├── hero.svg        -> Ảnh cưới chính đầu trang
+       ├── story-1.svg     -> Ảnh chuyện tình yêu mốc 1
+       ├── story-2.svg     -> Ảnh chuyện tình yêu mốc 2
+       ├── story-3.svg     -> Ảnh chuyện tình yêu mốc 3
+       ├── story-4.svg     -> Ảnh chuyện tình yêu mốc 4
+       ├── album-1.svg     -> Ảnh album cưới 1
+       ├── album-2.svg     -> Ảnh album cưới 2
+       ├── album-3.svg     -> Ảnh album cưới 3
+       ├── album-4.svg     -> Ảnh album cưới 4
+       ├── album-5.svg     -> Ảnh album cưới 5
+       ├── album-6.svg     -> Ảnh album cưới 6
+       ├── qr-groom.svg    -> Ảnh mã QR ngân hàng Chú Rể
+       └── qr-bride.svg    -> Ảnh mã QR ngân hàng Cô Dâu
+
+2. Cách thay ảnh của bạn:
+   - Chép ảnh cưới (.jpg / .png) của bạn vào thư mục `images/` và đổi tên trùng với từng file trên (hoặc đổi đường dẫn trong `index.html`).

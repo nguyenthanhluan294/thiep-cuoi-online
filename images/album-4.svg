@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#F2EFE7"/>
+      <stop offset="100%" stop-color="#E2DCC8"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="800" fill="url(#g)"/>
+  <rect x="28" y="28" width="744" height="744" fill="none" stroke="#4B5B35" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 6"/>
+  <circle cx="400" cy="340" r="54" fill="#4B5B35" fill-opacity="0.12"/>
+  <text x="400" y="352" font-family="Georgia, serif" font-size="36" fill="#4B5B35" text-anchor="middle">囍</text>
+  <text x="400" y="425" font-family="Georgia, serif" font-size="28" font-weight="bold" fill="#2C3522" text-anchor="middle">ALBUM CƯỚI 04</text>
+  <text x="400" y="465" font-family="sans-serif" font-size="18" fill="#5D6B4A" text-anchor="middle">Ảnh cưới studio / ngoại cảnh 4</text>
+  <text x="400" y="500" font-family="monospace" font-size="15" fill="#4B5B35" text-anchor="middle">images/album-4.svg</text>
+</svg>
