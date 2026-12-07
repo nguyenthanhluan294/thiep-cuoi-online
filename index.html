@@ -27,7 +27,7 @@
   <meta name="twitter:title" content="Thiệp Cưới Thành Luân & Huyền Trang • 28.12.2026" />
   <meta name="twitter:description"
     content="Trân trọng kính mời bạn tới chung vui ngày cưới của Thành Luân & Huyền Trang (28.12.2026)." />
-  <meta name="twitter:image" content="https://thanhluan-huyentrang.online/images/hero.jpg" />
+  <meta name="twitter:image" content="https://thanhluan-huyentrang.online/images/anh-bia.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -2192,7 +2192,7 @@
         oldRsvpForm.parentNode.replaceChild(rsvpForm, oldRsvpForm);
 
         const sidePills = Array.from(rsvpForm.querySelectorAll('.rsvp-side-pill'));
-        const sideHint = document.getElementById('rsvp-side-hint');
+        const sideHint = rsvpForm.querySelector('#rsvp-side-hint');
 
         function applyPresetSideFromUrl() {
           if (!presetSideParam) return;
@@ -2247,26 +2247,30 @@
 
         rsvpForm.addEventListener('submit', async (e) => {
           e.preventDefault();
+          e.stopImmediatePropagation();
 
-          const submitBtn = document.getElementById('rsvp-submit-btn');
-          const nameInput = document.getElementById('rsvp-name');
-          const guestsSelect = document.getElementById('rsvp-guests');
-          const noteInput = document.getElementById('rsvp-note');
+          const submitBtn = rsvpForm.querySelector('#rsvp-submit-btn');
+          const nameInput = rsvpForm.querySelector('#rsvp-name');
+          const guestsSelect = rsvpForm.querySelector('#rsvp-guests');
+          const noteInput = rsvpForm.querySelector('#rsvp-note');
           const sideRadio = rsvpForm.querySelector('input[name="side"]:checked');
           const attendRadio = rsvpForm.querySelector('input[name="attend"]:checked');
-          const stampBox = document.getElementById('rsvp-stamp-box');
-          const stampBadge = document.getElementById('rsvp-stamp-badge');
-          const stampText = document.getElementById('rsvp-stamp-text');
+          const stampBox = rsvpForm.querySelector('#rsvp-stamp-box');
+          const stampBadge = rsvpForm.querySelector('#rsvp-stamp-badge');
+          const stampText = rsvpForm.querySelector('#rsvp-stamp-text');
 
           const guestName = (nameInput ? nameInput.value : '').trim();
-          if (!guestName) return;
+          if (!guestName) {
+            if (nameInput) nameInput.focus();
+            return;
+          }
 
           if (!sideRadio) {
             if (sideHint) {
               sideHint.classList.add('is-warning');
               sideHint.textContent = '⚠ Vui lòng chọn Nhà Trai, Nhà Gái hoặc Bạn Chung trước khi gửi nhé!';
             }
-            const pillsBox = document.getElementById('rsvp-side-pills');
+            const pillsBox = rsvpForm.querySelector('#rsvp-side-pills');
             if (pillsBox) pillsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
             return;
           }
@@ -2299,7 +2303,7 @@
               await fetch(GOOGLE_SHEET_WEBAPP_URL, {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(payload)
               });
             } catch (err) {
@@ -2325,8 +2329,8 @@
           }
 
           rsvpForm.reset();
-          if (invitedGuest && document.getElementById('rsvp-name')) {
-            document.getElementById('rsvp-name').value = invitedGuest;
+          if (invitedGuest && nameInput) {
+            nameInput.value = invitedGuest;
           }
           sidePills.forEach((p) => {
             p.classList.remove('is-selected');
@@ -2478,8 +2482,8 @@
 
         wishForm.addEventListener('submit', async (e) => {
           e.preventDefault();
-          const nameEl = document.getElementById('wish-name');
-          const textEl = document.getElementById('wish-text');
+          const nameEl = wishForm.querySelector('#wish-name');
+          const textEl = wishForm.querySelector('#wish-text');
           const submitBtn = wishForm.querySelector('button[type="submit"]');
 
           const senderName = (nameEl ? nameEl.value : '').trim();
@@ -2507,7 +2511,7 @@
               await fetch(GOOGLE_SHEET_WEBAPP_URL, {
                 method: 'POST',
                 mode: 'no-cors',
-                headers: { 'Content-Type': 'application/json' },
+                headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                 body: JSON.stringify(newWish)
               });
             } catch (err) {
@@ -2526,8 +2530,8 @@
           }
 
           wishForm.reset();
-          if (invitedGuest && document.getElementById('wish-name')) {
-            document.getElementById('wish-name').value = invitedGuest;
+          if (invitedGuest && nameEl) {
+            nameEl.value = invitedGuest;
           }
           if (pinboardFrame) {
             pinboardFrame.scrollTo({ top: 0, behavior: 'smooth' });
