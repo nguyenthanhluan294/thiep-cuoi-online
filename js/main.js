@@ -26,7 +26,7 @@ const defaultWeddingData = {
   sched1Time: '08:30 Sáng',
   sched1Title: 'Đón Dâu',
   sched1Desc: 'Đoàn nhà trai khởi hành đi đón dâu trong không khí rộn ràng, ấm áp lời chúc phúc.',
-  sched2Time: '08:30 – 09:30 Sáng',
+  sched2Time: '09:00 – 09:30 Sáng',
   sched2Title: 'Làm Thủ Tục Nhà Gái',
   sched2Desc: 'Cử hành nghi thức và thủ tục đón dâu trang trọng tại gia đình nhà gái.',
   sched3Time: '10:00 Sáng',
