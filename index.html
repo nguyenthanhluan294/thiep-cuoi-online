@@ -12,7 +12,7 @@
 
   <style>
     /* =====================================================================
-       0. CHỐNG TRÀN NGANG & TỐI ƯU HIỂN THỊ MOBILE TOÀN TRANG
+0. CHỐNG TRÀN NGANG & TỐI ƯU HIỂN THỊ MOBILE TOÀN TRANG
        ===================================================================== */
     html, body {
       max-width: 100%;
@@ -21,6 +21,93 @@
 
     .wedding-wrapper {
       overflow-x: hidden;
+    }
+
+    /* Khi có tên khách mời riêng (?to=...), ẩn dòng tên cô dâu chú rể trên phong bì */
+    body.has-invited-guest #envelope-overlay .couple-preview {
+      display: none;
+    }
+
+    /* Họa tiết trang trí tinh tế trên màn hình phong bì */
+    #envelope-overlay {
+      position: fixed;
+      overflow: hidden;
+    }
+
+    .env-ornament-frame {
+      position: absolute;
+      inset: 18px;
+      border: 1px solid rgba(197, 160, 89, 0.28);
+      border-radius: 22px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .env-ornament-frame::before {
+      content: '';
+      position: absolute;
+      inset: 6px;
+      border: 1px dashed rgba(75, 91, 53, 0.16);
+      border-radius: 17px;
+    }
+
+    .env-botanical-left,
+    .env-botanical-right {
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.34;
+    }
+
+    .env-botanical-left {
+      top: -12px;
+      left: -18px;
+      width: clamp(150px, 28vw, 250px);
+    }
+
+    .env-botanical-right {
+      bottom: -14px;
+      right: -18px;
+      width: clamp(150px, 28vw, 250px);
+      transform: rotate(180deg);
+    }
+
+    .envelope-header-note,
+    .envelope-stage,
+    .wax-hint-caption {
+      position: relative;
+      z-index: 2;
+    }
+
+    .guest-invite-rule {
+      width: 54px;
+      height: 1px;
+      margin: 7px auto 4px;
+      background: linear-gradient(90deg, transparent, rgba(197, 160, 89, 0.85), transparent);
+    }
+
+    .guest-invite-sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 15px;
+      color: #6E7B5B;
+      margin-top: 2px;
+    }
+
+    @media (max-width: 720px) {
+      .env-ornament-frame {
+        inset: 10px;
+        border-radius: 16px;
+      }
+      .env-ornament-frame::before {
+        inset: 4px;
+        border-radius: 13px;
+      }
+      .env-botanical-left,
+      .env-botanical-right {
+        width: clamp(115px, 34vw, 165px);
+        opacity: 0.26;
+      }
     }
 
     /* Placeholder shimmer mượt mà cho ảnh khi đang tải trên mạng chậm */
@@ -776,7 +863,7 @@
     .lightbox-nav:hover { transform: translateY(-50%) scale(1.06); }
 
     /* =====================================================================
-       10. TỐI ƯU RIÊNG CHO MOBILE (CHỐNG ĐẨY CHỮ & VỠ BỐ CỤC)
+10. TỐI ƯU RIÊNG CHO MOBILE (CHỐNG ĐẨY CHỮ & VỠ BỐ CỤC)
        ===================================================================== */
     @media (max-width: 860px) {
       .guestbook-pinboard-layout {
@@ -985,8 +1072,46 @@
 1. MÀN HÌNH PHONG BÌ 3D & CON DẤU SÁP CÀNH LÁ XANH RÊU MỞ THIỆP
        ===================================================================== -->
   <div id="envelope-overlay">
+    <div class="env-ornament-frame" aria-hidden="true"></div>
+
+    <!-- Họa tiết nhành lá olive & hoa mảnh góc trên trái -->
+    <svg class="env-botanical-left" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M10,205 Q68,135 138,76 T222,18" fill="none" stroke="#5A6D41" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="42" cy="176" rx="26" ry="9" transform="rotate(-34 42 176)" fill="#5A6D41"/>
+      <ellipse cx="68" cy="144" rx="22" ry="8" transform="rotate(-52 68 144)" fill="#788C5C"/>
+      <ellipse cx="96" cy="116" rx="23" ry="8" transform="rotate(-24 96 116)" fill="#5A6D41"/>
+      <ellipse cx="126" cy="88" rx="20" ry="7.5" transform="rotate(-48 126 88)" fill="#8DA16E"/>
+      <ellipse cx="160" cy="60" rx="21" ry="7.5" transform="rotate(-20 160 60)" fill="#687A4E"/>
+      <g transform="translate(184,36)">
+        <circle cx="0" cy="-11" r="6.5" fill="#C5A059" opacity="0.7"/>
+        <circle cx="10.5" cy="-3.5" r="6.5" fill="#C5A059" opacity="0.7"/>
+        <circle cx="6.5" cy="9" r="6.5" fill="#C5A059" opacity="0.7"/>
+        <circle cx="-6.5" cy="9" r="6.5" fill="#C5A059" opacity="0.7"/>
+        <circle cx="-10.5" cy="-3.5" r="6.5" fill="#C5A059" opacity="0.7"/>
+        <circle cx="0" cy="0" r="3.5" fill="#7A8E5E"/>
+      </g>
+    </svg>
+
+    <!-- Họa tiết nhành lá đối xứng góc dưới phải -->
+    <svg class="env-botanical-right" viewBox="0 0 240 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M10,205 Q68,135 138,76 T222,18" fill="none" stroke="#5A6D41" stroke-width="2.2" stroke-linecap="round"/>
+      <ellipse cx="42" cy="176" rx="26" ry="9" transform="rotate(-34 42 176)" fill="#5A6D41"/>
+      <ellipse cx="68" cy="144" rx="22" ry="8" transform="rotate(-52 68 144)" fill="#788C5C"/>
+      <ellipse cx="96" cy="116" rx="23" ry="8" transform="rotate(-24 96 116)" fill="#5A6D41"/>
+      <ellipse cx="126" cy="88" rx="20" ry="7.5" transform="rotate(-48 126 88)" fill="#8DA16E"/>
+      <ellipse cx="160" cy="60" rx="21" ry="7.5" transform="rotate(-20 160 60)" fill="#687A4E"/>
+      <circle cx="196" cy="28" r="5" fill="#C5A059" opacity="0.75"/>
+      <circle cx="212" cy="18" r="3.5" fill="#7A8E5E" opacity="0.75"/>
+    </svg>
+
     <div class="envelope-header-note">
       <div class="sub-label">Trân Trọng Kính Mời</div>
+      <!-- TÊN KHÁCH MỜI RIÊNG QUA THAM SỐ ?to=... -->
+      <div id="guest-name-badge" style="display:none; font-family:'Cormorant Garamond',serif; font-size:clamp(26px,5.2vw,36px); font-weight:700; color:#4B5B35; margin:4px 0 2px; letter-spacing:0.4px;"></div>
+      <div id="guest-invite-decor" style="display:none;">
+        <div class="guest-invite-rule"></div>
+        <div class="guest-invite-sub">Tới dự lễ thành hôn chung vui cùng gia đình</div>
+      </div>
       <div class="couple-preview">
         <span data-field="groomName">Thành Luân</span> &amp; <span data-field="brideName">Huyền Trang</span>
       </div>
@@ -996,8 +1121,8 @@
       <div class="envelope-body">
         <div class="envelope-inner-card">
           <span>Save The Date</span>
-          <strong data-field="weddingDateDisplay">20 . 12 . 2026</strong>
-          <span data-field="lunarDate">Tức ngày 12 tháng 11 năm Bính Ngọ</span>
+          <strong data-field="weddingDateDisplay">28 . 12 . 2026</strong>
+          <span data-field="lunarDate">Tức ngày 20 tháng 11 năm Bính Ngọ</span>
         </div>
 
         <div class="env-flap-left"></div>
@@ -1074,7 +1199,7 @@
       <div class="hero-date-banner hero-stagger hero-stagger-3">
         <span data-field="weddingDayOfWeek">THỨ HAI • 10:00 SÁNG</span>
         <span>|</span>
-        <span data-field="weddingDateDisplay">20 . 12 . 2026</span>
+        <span data-field="weddingDateDisplay">28 . 12 . 2026</span>
       </div>
 
       <div class="hero-arch-frame hero-stagger hero-stagger-4">
@@ -1084,7 +1209,7 @@
       </div>
 
       <p class="hero-stagger hero-stagger-5" style="margin-top: 22px; font-style: italic; color: var(--text-muted); font-size: 14px;" data-field="lunarDate">
-        Tức ngày 12 tháng 11 năm Bính Ngọ
+        Tức ngày 20 tháng 11 năm Bính Ngọ
       </p>
 
       <!-- ĐỒNG HỒ ĐẾM NGƯỢC -->
@@ -1185,8 +1310,8 @@
       <div class="events-grid">
         <div class="event-card" data-reveal="flip-card" style="--reveal-delay: 0.06s;">
           <h3>Lễ Vu Quy (Nhà Gái)</h3>
-          <div class="event-time" data-field="brideEventTime">09:00 Sáng • Thứ Hai, 20/12/2026</div>
-          <div class="event-lunar" data-field="lunarDate">Tức ngày 12 tháng 11 năm Bính Ngọ</div>
+          <div class="event-time" data-field="brideEventTime">09:00 Sáng • Thứ Hai, 28/12/2026</div>
+          <div class="event-lunar" data-field="lunarDate">Tức ngày 20 tháng 11 năm Bính Ngọ</div>
           <div class="event-venue" data-field="brideVenue">Tư Gia Nhà Gái</div>
           <div class="event-addr" data-field="brideVenueAddr">Thôn 7, xã Hiền Lương, tỉnh Phú Thọ</div>
           <a class="btn-outline-olive shimmer-btn" href="https://maps.google.com/?q=Thon+7+Hien+Luong+Phu+Tho" target="_blank" rel="noopener">
@@ -1196,8 +1321,8 @@
 
         <div class="event-card" data-reveal="flip-card" style="--reveal-delay: 0.18s;">
           <h3>Lễ Thành Hôn &amp; Tiệc Cưới</h3>
-          <div class="event-time" data-field="groomEventTime">10:00 Sáng • Thứ Hai, 20/12/2026</div>
-          <div class="event-lunar" data-field="lunarDate">Tức ngày 12 tháng 11 năm Bính Ngọ</div>
+          <div class="event-time" data-field="groomEventTime">10:00 Sáng • Thứ Hai, 28/12/2026</div>
+          <div class="event-lunar" data-field="lunarDate">Tức ngày 20 tháng 11 năm Bính Ngọ</div>
           <div class="event-venue" data-field="groomVenue">Tư Gia Nhà Trai</div>
           <div class="event-addr" data-field="groomVenueAddr">Thôn 22, xã Hiền Lương, tỉnh Phú Thọ</div>
           <a class="btn-outline-olive shimmer-btn" href="https://maps.google.com/?q=Thon+22+Hien+Luong+Phu+Tho" target="_blank" rel="noopener">
@@ -1318,8 +1443,8 @@
               <div class="form-group">
                 <label for="rsvp-party">Buổi chung vui</label>
                 <select id="rsvp-party" class="form-control">
-                  <option value="Tiệc Nhà Trai (10:00 • 20/12)">Tiệc Nhà Trai (10:00 • 20/12)</option>
-                  <option value="Lễ Vu Quy Nhà Gái (09:00 • 20/12)">Lễ Vu Quy Nhà Gái (09:00 • 20/12)</option>
+                  <option value="Tiệc Nhà Trai (10:00 • 28/12)">Tiệc Nhà Trai (10:00 • 28/12)</option>
+                  <option value="Lễ Vu Quy Nhà Gái (09:00 • 28/12)">Lễ Vu Quy Nhà Gái (09:00 • 28/12)</option>
                   <option value="Gửi lời chúc từ xa">Gửi lời chúc từ xa</option>
                 </select>
               </div>
@@ -1344,7 +1469,7 @@
             <p id="rsvp-feedback" style="display:none;"></p>
 
             <div id="rsvp-stamp-box" class="rsvp-stamp-box">
-              <div id="rsvp-stamp-badge" class="rsvp-stamp-badge">ĐÃ XÁC NHẬN • 20.12.2026</div>
+              <div id="rsvp-stamp-badge" class="rsvp-stamp-badge">ĐÃ XÁC NHẬN • 28.12.2026</div>
               <div id="rsvp-stamp-text" class="rsvp-stamp-text"></div>
             </div>
           </form>
@@ -1373,9 +1498,9 @@
                 <span class="gift-recipient-pill">Mừng Cưới Chú Rể</span>
                 <span class="gift-person-title" data-field="groomName">Thành Luân</span>
                 <div class="gift-qr-frame">
-                  <img src="images/qr-groom.svg" alt="Mã QR Chú Rể Thành Luân" loading="lazy" />
+                  <img src="images/qr-groom.jpg" alt="Mã QR Chú Rể Thành Luân" loading="lazy" />
                 </div>
-                <div class="gift-bank-box" data-field="groomBank">Vietcombank - 0011001234567 - NGUYEN THANH LUAN</div>
+                <div class="gift-bank-box" data-field="groomBank">BIDV - 1160156650 - NGUYEN THANH LUAN</div>
                 <button type="button" class="btn-outline-olive" style="margin-top:10px; width:100%;" onclick="copyText(weddingData.groomBank, this)">📋 Sao chép STK Chú Rể</button>
               </div>
 
@@ -1384,9 +1509,9 @@
                 <span class="gift-recipient-pill">Mừng Cưới Cô Dâu</span>
                 <span class="gift-person-title" data-field="brideName">Huyền Trang</span>
                 <div class="gift-qr-frame">
-                  <img src="images/qr-bride.svg" alt="Mã QR Cô Dâu Huyền Trang" loading="lazy" />
+                  <img src="images/qr-bride.jpg" alt="Mã QR Cô Dâu Huyền Trang" loading="lazy" />
                 </div>
-                <div class="gift-bank-box" data-field="brideBank">Techcombank - 1903123456789 - TRAN HUYEN TRANG</div>
+                <div class="gift-bank-box" data-field="brideBank">VietinBank - 104867866833 - TRAN HUYEN TRANG</div>
                 <button type="button" class="btn-outline-olive" style="margin-top:10px; width:100%;" onclick="copyText(weddingData.brideBank, this)">📋 Sao chép STK Cô Dâu</button>
               </div>
             </div>
@@ -1463,29 +1588,29 @@
   <script>
     (function () {
       // DÁN LINK GOOGLE APPS SCRIPT WEB APP CỦA BẠN VÀO DÒNG DƯỚI ĐÂY:
-      const GOOGLE_SHEET_WEBAPP_URL = 'DAN_LINK_WEB_APP_GOOGLE_SCRIPT_CUA_BAN_VAO_DAY';
+      const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz7dlMhN_DQuTEoGwddPVZvotp8t_xk2iXnxAZ22W7BLLW4Gi4tRDrKhitewFL1FavW-A/exec';
 
       const updatedDefaults = {
         groomName: 'Thành Luân',
         brideName: 'Huyền Trang',
-        weddingDateISO: '2026-12-20T10:00:00',
+        weddingDateISO: '2026-12-28T10:00:00',
         weddingDayOfWeek: 'THỨ HAI • 10:00 SÁNG',
-        weddingDateDisplay: '20 . 12 . 2026',
-        lunarDate: 'Tức ngày 12 tháng 11 năm Bính Ngọ',
+        weddingDateDisplay: '28 . 12 . 2026',
+        lunarDate: 'Tức ngày 20 tháng 11 năm Bính Ngọ',
         groomFather: 'Ông Nguyễn Văn Dưỡng',
         groomMother: 'Bà Nguyễn Thị Vân',
         groomAddress: 'Thôn 22, xã Hiền Lương, tỉnh Phú Thọ',
         brideFather: 'Ông Trần Thi',
         brideMother: 'Bà Đinh Thị Năng',
         brideAddress: 'Thôn 7, xã Hiền Lương, tỉnh Phú Thọ',
-        brideEventTime: '09:00 Sáng • Thứ Hai, 20/12/2026',
+        brideEventTime: '09:00 Sáng • Thứ Hai, 28/12/2026',
         brideVenue: 'Tư Gia Nhà Gái',
         brideVenueAddr: 'Thôn 7, xã Hiền Lương, tỉnh Phú Thọ',
-        groomEventTime: '10:00 Sáng • Thứ Hai, 20/12/2026',
+        groomEventTime: '10:00 Sáng • Thứ Hai, 28/12/2026',
         groomVenue: 'Tư Gia Nhà Trai',
         groomVenueAddr: 'Thôn 22, xã Hiền Lương, tỉnh Phú Thọ',
-        groomBank: 'Vietcombank - 0011001234567 - NGUYEN THANH LUAN',
-        brideBank: 'Techcombank - 1903123456789 - TRAN HUYEN TRANG',
+        groomBank: 'BIDV - 1160156650 - NGUYEN THANH LUAN',
+        brideBank: 'VietinBank - 104867866833 - TRAN HUYEN TRANG',
         sched1Time: '08:30 Sáng',
         sched1Title: 'Đón Dâu',
         sched1Desc: 'Đoàn nhà trai khởi hành đi đón dâu trong không khí rộn ràng, ấm áp lời chúc phúc.',
@@ -1503,6 +1628,33 @@
       if (typeof weddingData !== 'undefined') {
         Object.assign(weddingData, updatedDefaults);
         if (typeof applyWeddingData === 'function') applyWeddingData();
+      }
+
+      // Hiển thị tên khách mời riêng theo tham số ?to=... trên URL và ẩn tên cô dâu chú rể trên phong bì
+      const urlParams = new URLSearchParams(window.location.search);
+      const invitedGuest = (urlParams.get('to') || urlParams.get('khach') || '').trim();
+      if (invitedGuest) {
+        document.body.classList.add('has-invited-guest');
+
+        const guestBadge = document.getElementById('guest-name-badge');
+        if (guestBadge) {
+          guestBadge.textContent = invitedGuest;
+          guestBadge.style.display = 'block';
+        }
+        const guestDecor = document.getElementById('guest-invite-decor');
+        if (guestDecor) {
+          guestDecor.style.display = 'block';
+        }
+        document.title = `Thiệp Cưới - Kính Mời ${invitedGuest}`;
+
+        const rsvpNameInput = document.getElementById('rsvp-name');
+        if (rsvpNameInput && !rsvpNameInput.value) {
+          rsvpNameInput.value = invitedGuest;
+        }
+        const wishNameInput = document.getElementById('wish-name');
+        if (wishNameInput && !wishNameInput.value) {
+          wishNameInput.value = invitedGuest;
+        }
       }
 
       // 0. Làm mượt quá trình hiển thị ảnh & tắt khung shimmer khi ảnh tải xong
@@ -1635,7 +1787,7 @@
 
           const guestName = (nameInput ? nameInput.value : '').trim();
           const attendStatus = attendRadio ? attendRadio.value : 'Có, tôi sẽ tham dự';
-          const partyName = partySelect ? partySelect.value : 'Tiệc Nhà Trai (10:00 • 20/12)';
+          const partyName = partySelect ? partySelect.value : 'Tiệc Nhà Trai (10:00 • 28/12)';
           const guestCount = guestsSelect ? guestsSelect.value : '1 người';
           const noteText = (noteInput ? noteInput.value : '').trim();
 
