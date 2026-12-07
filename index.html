@@ -393,6 +393,70 @@
       pointer-events: none;
     }
 
+    /* Thanh 3 nút chọn nhanh bên gia đình: gọn, rõ, dễ chạm 1 tay */
+    .rsvp-side-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .rsvp-side-pill {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(75, 91, 53, 0.22);
+      background: #FFF;
+      color: var(--olive-dark);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+      transition: transform 0.25s var(--ease-silky), border-color 0.25s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .rsvp-side-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .rsvp-side-pill .pill-check {
+      display: none;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .rsvp-side-pill.is-selected {
+      background: var(--olive-main);
+      border-color: var(--olive-main);
+      color: #FFFDF7;
+      box-shadow: 0 6px 16px rgba(75, 91, 53, 0.24);
+      transform: translate3d(0, -1px, 0);
+    }
+
+    .rsvp-side-pill.is-selected .pill-check {
+      display: inline-block;
+    }
+
+    .rsvp-side-hint {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .rsvp-side-hint.is-warning {
+      color: #B44D36;
+      font-weight: 600;
+      font-style: normal;
+    }
+
     .rsvp-choice-cards {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -431,12 +495,6 @@
       background: linear-gradient(135deg, #F6F8F0, #FDF9EE);
       box-shadow: 0 8px 20px rgba(197, 160, 89, 0.22);
       transform: translate3d(0, -2px, 0);
-    }
-
-    .rsvp-row-two {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
     }
 
     .rsvp-stamp-box {
@@ -1062,9 +1120,19 @@
 
       .note-tips-grid,
       .rsvp-choice-cards,
-      .rsvp-row-two,
       .gift-dual-qr-grid {
         grid-template-columns: 1fr;
+      }
+
+      /* Giữ 3 nút Nhà Trai / Nhà Gái / Bạn Chung trên 1 hàng gọn gàng trên mobile */
+      .rsvp-side-pills {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .rsvp-side-pill {
+        font-size: 12px;
+        padding: 11px 4px;
       }
 
       .album-caption-badge {
@@ -1544,22 +1612,27 @@
             </div>
 
             <div class="form-group">
-              <label>Bạn là khách của gia đình nào?</label>
-              <div class="rsvp-choice-cards" id="rsvp-side-cards">
-                <label class="rsvp-choice-tile is-selected">
-                  <input type="radio" name="side" value="Khách Nhà Trai" checked />
-                  <span class="choice-emoji">🤵</span>
-                  <span class="choice-title">Khách Nhà Trai</span>
-                  <span class="choice-sub">Chú Rể Thành Luân</span>
+              <label>Khách mời của bên nào? <span style="font-weight:400; color:var(--text-muted); font-size:12px;">(Chạm để chọn)</span></label>
+              <div class="rsvp-side-pills" id="rsvp-side-pills">
+                <label class="rsvp-side-pill" data-desc="Khách mời của Chú Rể Thành Luân & gia đình Nhà Trai">
+                  <input type="radio" name="side" value="Khách Nhà Trai" />
+                  <span class="pill-check">✓</span>
+                  <span>Nhà Trai</span>
                 </label>
 
-                <label class="rsvp-choice-tile">
+                <label class="rsvp-side-pill" data-desc="Khách mời của Cô Dâu Huyền Trang & gia đình Nhà Gái">
                   <input type="radio" name="side" value="Khách Nhà Gái" />
-                  <span class="choice-emoji">👰</span>
-                  <span class="choice-title">Khách Nhà Gái</span>
-                  <span class="choice-sub">Cô Dâu Huyền Trang</span>
+                  <span class="pill-check">✓</span>
+                  <span>Nhà Gái</span>
+                </label>
+
+                <label class="rsvp-side-pill" data-desc="Bạn bè, đồng nghiệp chung của cả Thành Luân & Huyền Trang">
+                  <input type="radio" name="side" value="Bạn Chung Cả Hai" />
+                  <span class="pill-check">✓</span>
+                  <span>Bạn Chung</span>
                 </label>
               </div>
+              <div id="rsvp-side-hint" class="rsvp-side-hint">Chọn Nhà Trai, Nhà Gái hoặc Bạn Chung của hai vợ chồng</div>
             </div>
 
             <div class="form-group">
@@ -1721,6 +1794,7 @@
       const GOOGLE_SHEET_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbz7dlMhN_DQuTEoGwddPVZvotp8t_xk2iXnxAZ22W7BLLW4Gi4tRDrKhitewFL1FavW-A/exec';
       const LOCAL_WISHES_KEY = 'olive_wedding_wishes_v1';
       const LOCAL_RSVPS_KEY = 'olive_wedding_rsvps_v1';
+      const DEFAULT_SIDE_HINT = 'Chọn Nhà Trai, Nhà Gái hoặc Bạn Chung của hai vợ chồng';
 
       const updatedDefaults = {
         groomName: 'Thành Luân',
@@ -1775,6 +1849,8 @@
       // Hiển thị tên khách mời riêng theo tham số ?to=... trên URL và ẩn tên cô dâu chú rể trên phong bì
       const urlParams = new URLSearchParams(window.location.search);
       const invitedGuest = (urlParams.get('to') || urlParams.get('khach') || '').trim();
+      const presetSideParam = (urlParams.get('side') || urlParams.get('ben') || '').trim().toLowerCase();
+
       if (invitedGuest) {
         document.body.classList.add('has-invited-guest');
 
@@ -1927,15 +2003,56 @@
         const rsvpForm = oldRsvpForm.cloneNode(true);
         oldRsvpForm.parentNode.replaceChild(rsvpForm, oldRsvpForm);
 
-        const clonedTiles = rsvpForm.querySelectorAll('.rsvp-choice-tile');
-        clonedTiles.forEach((tile) => {
+        const sidePills = Array.from(rsvpForm.querySelectorAll('.rsvp-side-pill'));
+        const sideHint = document.getElementById('rsvp-side-hint');
+
+        function applyPresetSideFromUrl() {
+          if (!presetSideParam) return;
+          let targetValue = '';
+          if (presetSideParam.includes('trai')) targetValue = 'Khách Nhà Trai';
+          else if (presetSideParam.includes('gai')) targetValue = 'Khách Nhà Gái';
+          else if (presetSideParam.includes('chung')) targetValue = 'Bạn Chung Cả Hai';
+          if (!targetValue) return;
+
+          sidePills.forEach((pill) => {
+            const radio = pill.querySelector('input[type="radio"]');
+            const matched = radio && radio.value === targetValue;
+            if (radio) radio.checked = matched;
+            pill.classList.toggle('is-selected', matched);
+            if (matched && sideHint) {
+              sideHint.classList.remove('is-warning');
+              sideHint.textContent = pill.getAttribute('data-desc') || DEFAULT_SIDE_HINT;
+            }
+          });
+        }
+
+        sidePills.forEach((pill) => {
+          pill.addEventListener('click', () => {
+            const radio = pill.querySelector('input[type="radio"]');
+            if (!radio) return;
+            radio.checked = true;
+            sidePills.forEach((p) => {
+              const r = p.querySelector('input[type="radio"]');
+              p.classList.toggle('is-selected', Boolean(r && r.checked));
+            });
+            if (sideHint) {
+              sideHint.classList.remove('is-warning');
+              sideHint.textContent = pill.getAttribute('data-desc') || DEFAULT_SIDE_HINT;
+            }
+          });
+        });
+
+        applyPresetSideFromUrl();
+
+        const attendTiles = rsvpForm.querySelectorAll('.rsvp-choice-tile');
+        attendTiles.forEach((tile) => {
           tile.addEventListener('click', () => {
             const radio = tile.querySelector('input[type="radio"]');
             if (!radio) return;
             radio.checked = true;
-            rsvpForm.querySelectorAll(`input[name="${radio.name}"]`).forEach((inp) => {
-              const parentTile = inp.closest('.rsvp-choice-tile');
-              if (parentTile) parentTile.classList.toggle('is-selected', inp.checked);
+            attendTiles.forEach((t) => {
+              const r = t.querySelector('input[type="radio"]');
+              t.classList.toggle('is-selected', Boolean(r && r.checked));
             });
           });
         });
@@ -1954,12 +2071,22 @@
           const stampText = document.getElementById('rsvp-stamp-text');
 
           const guestName = (nameInput ? nameInput.value : '').trim();
-          const sideLabel = sideRadio ? sideRadio.value : 'Khách Nhà Trai';
+          if (!guestName) return;
+
+          if (!sideRadio) {
+            if (sideHint) {
+              sideHint.classList.add('is-warning');
+              sideHint.textContent = '⚠ Vui lòng chọn Nhà Trai, Nhà Gái hoặc Bạn Chung trước khi gửi nhé!';
+            }
+            const pillsBox = document.getElementById('rsvp-side-pills');
+            if (pillsBox) pillsBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            return;
+          }
+
+          const sideLabel = sideRadio.value;
           const attendStatus = attendRadio ? attendRadio.value : 'Có, tôi sẽ tham dự';
           const guestCount = guestsSelect ? guestsSelect.value : '1 người';
           const noteText = (noteInput ? noteInput.value : '').trim();
-
-          if (!guestName) return;
 
           if (submitBtn) {
             submitBtn.disabled = true;
@@ -2013,12 +2140,21 @@
           if (invitedGuest && document.getElementById('rsvp-name')) {
             document.getElementById('rsvp-name').value = invitedGuest;
           }
-          ['side', 'attend'].forEach((groupName) => {
-            rsvpForm.querySelectorAll(`input[name="${groupName}"]`).forEach((inp, idx) => {
-              inp.checked = idx === 0;
-              const parentTile = inp.closest('.rsvp-choice-tile');
-              if (parentTile) parentTile.classList.toggle('is-selected', idx === 0);
-            });
+          sidePills.forEach((p) => {
+            p.classList.remove('is-selected');
+            const r = p.querySelector('input[type="radio"]');
+            if (r) r.checked = false;
+          });
+          if (sideHint) {
+            sideHint.classList.remove('is-warning');
+            sideHint.textContent = DEFAULT_SIDE_HINT;
+          }
+          applyPresetSideFromUrl();
+
+          attendTiles.forEach((t, idx) => {
+            t.classList.toggle('is-selected', idx === 0);
+            const r = t.querySelector('input[type="radio"]');
+            if (r) r.checked = idx === 0;
           });
         });
       }
